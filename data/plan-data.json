@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "totalWeeks": 8,
+  "days": [
+    { "kind": "strength", "workoutId": "A", "label": "力量 A + 核心 + 有氧", "detail": "10–15 分钟有氧，总计约 60 分钟", "cardioMinutes": 12 },
+    { "kind": "walk", "label": "快走（恢复日）", "detail": "20–30 分钟，能说话的强度", "walkMinutes": 25 },
+    { "kind": "strength", "workoutId": "B", "label": "力量 B + 核心 + 有氧", "detail": "10–15 分钟有氧，总计约 60 分钟", "cardioMinutes": 12 },
+    { "kind": "rest", "label": "休息 / 轻松步行", "detail": "可做 5–10 分钟拉伸，或散步 15–20 分钟" },
+    { "kind": "strength", "workoutId": "C", "label": "力量 C + 核心 + 轻有氧", "detail": "约 10 分钟轻有氧，总计约 55–60 分钟", "cardioMinutes": 10 },
+    { "kind": "walk", "label": "快走 / 户外活动", "detail": "30 分钟，能说话的强度", "walkMinutes": 30 },
+    { "kind": "rest", "label": "休息", "detail": "睡够、放松" }
+  ],
+  "workouts": {
+    "A": { "name": "全身 A", "exercises": ["leg-press", "row-machine", "chest-press", "glute-bridge", "calf-raise"], "cardioMinutes": 12 },
+    "B": { "name": "全身 B", "exercises": ["rdl", "lat-pulldown", "shoulder-press", "split-squat", "clamshell"], "cardioMinutes": 12 },
+    "C": { "name": "全身 C", "exercises": ["goblet-squat", "row-wide", "hip-thrust", "reverse-fly", "single-leg-balance"], "cardioMinutes": 10 }
+  },
+  "core": { "exerciseIds": ["dead-bug", "bird-dog", "plank"], "sets": 2 },
+  "exercises": {
+    "leg-press": {
+      "id": "leg-press",
+      "name": "坐姿腿举（或高脚杯深蹲）",
+      "sets": 3,
+      "reps": "10–12",
+      "type": "reps",
+      "perSide": false,
+      "cues": "腰背贴稳，膝盖朝脚尖方向，还原慢。",
+      "searchTerm": "坐姿腿举 正确动作"
+    },
+    "row-machine": {
+      "id": "row-machine",
+      "name": "坐姿划船（器械）",
+      "sets": 3,
+      "reps": "10–12",
+      "type": "reps",
+      "perSide": false,
+      "cues": "先沉肩，再拉肘；不耸肩、不后仰借力。",
+      "searchTerm": "坐姿划船 正确动作"
+    },
+    "chest-press": {
+      "id": "chest-press",
+      "name": "坐姿胸推（器械）",
+      "sets": 2,
+      "reps": "10–12",
+      "type": "reps",
+      "perSide": false,
+      "cues": "肩胛贴稳，推起时呼气。",
+      "searchTerm": "坐姿胸推 正确动作"
+    },
+    "glute-bridge": {
+      "id": "glute-bridge",
+      "name": "臀桥",
+      "sets": 3,
+      "reps": "12–15",
+      "type": "reps",
+      "perSide": false,
+      "cues": "顶到肩、髋、膝成一线，顶端停 1 秒。",
+      "searchTerm": "臀桥 正确动作"
+    },
+    "calf-raise": {
+      "id": "calf-raise",
+      "name": "站姿提踵",
+      "sets": 2,
+      "reps": "15",
+      "type": "reps",
+      "perSide": false,
+      "cues": "扶墙，慢慢放下。",
+      "searchTerm": "站姿提踵 正确动作"
+    },
+    "rdl": {
+      "id": "rdl",
+      "name": "哑铃罗马尼亚硬拉（轻）",
+      "sets": 3,
+      "reps": "10–12",
+      "type": "reps",
+      "perSide": false,
+      "cues": "屈髋送臀，背挺直，哑铃贴腿；先徒手学会动作。",
+      "searchTerm": "哑铃罗马尼亚硬拉 正确动作"
+    },
+    "lat-pulldown": {
+      "id": "lat-pulldown",
+      "name": "高位下拉",
+      "sets": 3,
+      "reps": "10–12",
+      "type": "reps",
+      "perSide": false,
+      "cues": "沉肩，拉至锁骨附近，慢慢放回。",
+      "searchTerm": "高位下拉 正确动作"
+    },
+    "shoulder-press": {
+      "id": "shoulder-press",
+      "name": "坐姿哑铃肩推（轻）",
+      "sets": 2,
+      "reps": "10–12",
+      "type": "reps",
+      "perSide": false,
+      "cues": "肘略向前，上推呼气，不耸肩。",
+      "searchTerm": "坐姿哑铃肩推 正确动作"
+    },
+    "split-squat": {
+      "id": "split-squat",
+      "name": "扶墙分腿蹲（或台阶上步；平衡差可改徒手半蹲）",
+      "sets": 2,
+      "reps": "8–10 次/侧",
+      "type": "reps",
+      "perSide": true,
+      "cues": "扶稳，膝盖不内扣；平衡差就改徒手半蹲 2 组 × 12 次。",
+      "searchTerm": "扶墙分腿蹲 正确动作"
+    },
+    "clamshell": {
+      "id": "clamshell",
+      "name": "蚌式开合（或侧卧抬腿）",
+      "sets": 2,
+      "reps": "12–15 次/侧",
+      "type": "reps",
+      "perSide": true,
+      "cues": "骨盆不向后翻，感受臀部外侧发力。",
+      "searchTerm": "蚌式开合 正确动作"
+    },
+    "goblet-squat": {
+      "id": "goblet-squat",
+      "name": "高脚杯深蹲（轻哑铃）",
+      "sets": 3,
+      "reps": "10–12",
+      "type": "reps",
+      "perSide": false,
+      "cues": "挺胸，目视前方，蹲到大腿接近平行即可。",
+      "searchTerm": "高脚杯深蹲 正确动作"
+    },
+    "row-wide": {
+      "id": "row-wide",
+      "name": "器械划船（宽握）",
+      "sets": 2,
+      "reps": "12",
+      "type": "reps",
+      "perSide": false,
+      "cues": "肩胛后缩，不借力后仰。",
+      "searchTerm": "器械划船 正确动作"
+    },
+    "hip-thrust": {
+      "id": "hip-thrust",
+      "name": "臀推",
+      "sets": 3,
+      "reps": "12–15",
+      "type": "reps",
+      "perSide": false,
+      "cues": "顶端夹臀 1–2 秒。",
+      "searchTerm": "臀推 正确动作"
+    },
+    "reverse-fly": {
+      "id": "reverse-fly",
+      "name": "坐姿反向飞鸟（或面拉，轻）",
+      "sets": 2,
+      "reps": "12–15",
+      "type": "reps",
+      "perSide": false,
+      "cues": "感受上背，改善圆肩。",
+      "searchTerm": "坐姿反向飞鸟 正确动作"
+    },
+    "single-leg-balance": {
+      "id": "single-leg-balance",
+      "name": "单腿站立平衡",
+      "sets": 2,
+      "reps": "20–30 秒/侧",
+      "type": "time",
+      "perSide": true,
+      "cues": "先扶墙，逐步减少扶持。",
+      "searchTerm": "单腿站立平衡 正确动作"
+    },
+    "dead-bug": {
+      "id": "dead-bug",
+      "name": "死虫式",
+      "sets": 2,
+      "reps": "8–10 次/侧",
+      "type": "reps",
+      "perSide": true,
+      "cues": "腰贴地，呼气伸腿。",
+      "searchTerm": "死虫式 正确动作"
+    },
+    "bird-dog": {
+      "id": "bird-dog",
+      "name": "鸟狗式",
+      "sets": 2,
+      "reps": "8–10 次/侧",
+      "type": "reps",
+      "perSide": true,
+      "cues": "动作慢，骨盆保持水平。",
+      "searchTerm": "鸟狗式 正确动作"
+    },
+    "plank": {
+      "id": "plank",
+      "name": "平板支撑（跪姿或手扶墙）",
+      "sets": 2,
+      "reps": "20–30 秒",
+      "type": "time",
+      "perSide": false,
+      "cues": "保持呼吸，腰不塌。",
+      "searchTerm": "平板支撑 正确动作"
+    }
+  },
+  "warmup": [
+    "快走或椭圆机 5 分钟",
+    "肩绕环",
+    "猫牛式",
+    "髋部绕环",
+    "臀桥 10 次"
+  ],
+  "stretch": [
+    "胸肩拉伸 20–30 秒，做 2 轮",
+    "背阔拉伸 20–30 秒，做 2 轮",
+    "髋前侧拉伸 20–30 秒，做 2 轮",
+    "腿后侧拉伸 20–30 秒，做 2 轮",
+    "小腿拉伸 20–30 秒，做 2 轮"
+  ],
+  "dietReference": {
+    "kcalLow": 1300,
+    "kcalHigh": 1400,
+    "proteinLow": 70,
+    "proteinHigh": 85,
+    "salt": "盐每天不超过 5 g",
+    "oil": "烹调油 25–30 g",
+    "water": "饮水 1.5–2 L",
+    "vegetables": "蔬菜每天 300–500 g",
+    "fruit": "水果约 200 g",
+    "milk": "低脂奶 300 ml",
+    "handPortions": "主食一拳、蛋白质一掌、蔬菜两拳、水果一拳、油一拇指",
+    "sampleDay": "早餐：燕麦 40 g + 牛奶 250 ml + 水煮蛋 1 个 + 小番茄 100 g；午餐：杂粮饭约 150 g + 清蒸鱼或鸡胸 100 g + 少油时蔬 250 g；加餐：无糖酸奶 100 g + 苹果 1 个；晚餐：红薯或玉米 150 g + 豆腐 100 g + 虾仁或瘦肉 75 g + 蔬菜 200 g"
+  },
+  "planNotes": {
+    "twoSessionsPerWeek": "每周只能练 2 次时：A、B、C 按顺序轮换，另安排 2 次快走；核心在训练日做，若全周只练 2 次，在家补 1 次核心（5–8 分钟）。App 不自动排这种课表。",
+    "deload": "第 5–8 周若已连续训练 4 周，可安排 1 周减量（重量或组数减少 20%–30%）；这是可选建议，App 不自动改课表。",
+    "eightWeekReview": "8 周后复评体重、腰围、快走或爬楼的轻松程度、力量变化，再决定下一阶段重点。"
+  },
+  "safety": {
+    "bpBlock": "训练前安静血压达到 160/100 mmHg 或以上时，当天不训练。",
+    "bpAdvice": "多次安静血压达到 140/90 mmHg 或以上时，先就医评估。",
+    "symptoms": "出现胸痛、胸闷、头晕、眼前发黑、异常气短、心悸、冷汗或关节剧痛时立即停止，必要时就医。",
+    "breathing": "全程不憋气；发力时呼气，还原时吸气。",
+    "checkup": "建议开始前先做一次基础体检，并连续记录 1–2 周安静血压，带着记录咨询医生。"
+  }
+}
