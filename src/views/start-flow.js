@@ -4,7 +4,7 @@ import {
   SafetyBlockedError,
   createCoreSession,
   createStrengthSession,
-  hasStrengthWorkOn,
+  hasRegisteredStrength,
   safetyBlocked,
 } from '../workout.js';
 import { escapeHtml } from '../ui.js';
@@ -175,7 +175,7 @@ export async function beginStrengthWorkout(app, { workoutId, date = toDateString
   if (!safety) return;
 
   const beforeConfirm = app.store.getState();
-  if (hasStrengthWorkOn(beforeConfirm, addDays(date, -1))) {
+  if (hasRegisteredStrength(beforeConfirm, addDays(date, -1))) {
     const proceed = await app.confirm({
       title: '连续两天练力量',
       message: '昨天已经练过力量，今天再练会连续两天；建议改成轻松活动，或确认身体状态后再练',

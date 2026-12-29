@@ -1,9 +1,9 @@
 import { getDayPlan } from './schedule.js';
-import { hasStrengthWorkOn, isCoreDone } from './workout.js';
+import { hasRegisteredStrength, isCoreDone } from './workout.js';
 
 export function autoCheckin(state, plan, date) {
   const day = getDayPlan(plan, state.settings.startDate, date);
-  const training = hasStrengthWorkOn(state, date);
+  const training = hasRegisteredStrength(state, date);
   const core = state.sessions.some((session) => session.date === date && isCoreDone(session));
   const cardio = (state.walks ?? []).some((walk) => walk.date === date && walk.minutes > 0)
     || state.sessions.some((session) => session.date === date && (session.cardioMinutes ?? 0) > 0);

@@ -2,6 +2,7 @@ import { formatChineseDate } from '../dates.js';
 import { maxCoreCount } from '../schedule.js';
 import { escapeHtml } from '../ui.js';
 import {
+  enterCardioStep,
   finishSession,
   isCoreDone,
   isStrengthDone,
@@ -21,6 +22,7 @@ const STEP_LABELS = {
 const STRENGTH_STEPS = ['warmup', 'strength', 'core', 'cardio', 'stretch', 'summary'];
 const CORE_STEPS = ['core', 'summary'];
 const FEELINGS = ['轻松', '刚好', '有点累', '很累'];
+export const STOP_GUIDANCE = '出现胸痛、头晕、心慌、异常气短等情况，立即停止、联系家人，必要时就医。';
 
 function stepsFor(session) {
   return session.type === 'core' ? CORE_STEPS : STRENGTH_STEPS;
@@ -238,7 +240,9 @@ function renderSummaryStep(draft) {
   const coreStats = groupStats(coreChosen);
   const coreDone = isCoreDone(draft);
   const strengthDone = isStrengthDone(draft);
-  const cardio = draft.cardioMinutes ?? 0;
+  const cardioText = draft.cardioMinutes == null
+    ? '未记录'
+    : `${escapeHtml(draft.cardioMinutes)} 分钟`;
   const selectedNames = coreChosen.map((exercise) => exercise.name).join('、') || '未选择';
   const lines = [];
   if (draft.type === 'strength') {
@@ -246,7 +250,7 @@ function renderSummaryStep(draft) {
   }
   lines.push(`核心完成组数：${coreStats.done} / ${coreStats.planned}（${coreDone ? '已达标' : '未全部完成'}）`);
   lines.push(`核心选中动作：${escapeHtml(selectedNames)}`);
-  lines.push(`有氧：${escapeHtml(cardio)} 分钟`);
+  lines.push(`有氧：${cardioText}`);
   const feelings = FEELINGS.map((item) => `
     <label class="choice">
       <input type="radio" name="feeling" value="${item}"${draft.feeling === item ? ' checked' : ''}>
@@ -297,6 +301,18 @@ function renderRestText(draft) {
   </div>`;
 }
 
+export function renderStopSheetContent() {
+  return `
+    <p class="safety-line session-stop-guidance" role="note">${escapeHtml(STOP_GUIDANCE)}</p>
+    <p>现在要做什么？</p>
+    <div class="sheet-stack">
+      <button type="button" class="btn btn-block" data-stop="summary">结束并保存</button>
+      <button type="button" class="btn secondary btn-block" data-stop="keep">保留草稿，退出</button>
+      <button type="button" class="btn danger btn-block" data-stop="discard">放弃本次训练</button>
+      <button type="button" class="btn secondary btn-block" data-stop="continue">继续训练</button>
+    </div>`;
+}
+
 function renderEmpty(container, app) {
   container.innerHTML = `
     <header class="screen-header">
@@ -332,6 +348,7 @@ export function render(container, app) {
       </div>
       <button type="button" class="btn secondary stop-btn" data-action="stop">停止训练</button>
     </header>
+    <p class="safety-line session-stop-guidance" role="note">${escapeHtml(STOP_GUIDANCE)}</p>
     ${renderStepBar(draft, initialStep)}
     ${draft.restEndsAt ? renderRestText(draft) : ''}
     <div class="session-step">${renderStepContent(draft, plan, initialStep)}</div>`;
@@ -359,11 +376,13 @@ export function render(container, app) {
   }
 
   function goToStep(step) {
-    const previous = draft.step;
+    const previous = draft;
     flushInputs();
-    draft.step = step;
+    draft = step === 'cardio' && draft.type === 'strength'
+      ? enterCardioStep(draft, plan)
+      : { ...draft, step };
     if (!saveDraft()) {
-      draft.step = previous;
+      draft = previous;
       return;
     }
     app.refresh();
@@ -372,14 +391,7 @@ export function render(container, app) {
   function openStopSheet() {
     app.showSheet({
       title: '训练进行中',
-      content: `
-        <p>现在要做什么？</p>
-        <div class="sheet-stack">
-          <button type="button" class="btn btn-block" data-stop="summary">结束并保存</button>
-          <button type="button" class="btn secondary btn-block" data-stop="keep">保留草稿，退出</button>
-          <button type="button" class="btn danger btn-block" data-stop="discard">放弃本次训练</button>
-          <button type="button" class="btn secondary btn-block" data-stop="continue">继续训练</button>
-        </div>`,
+      content: renderStopSheetContent(),
       onMount(body, close) {
         body.querySelector('[data-stop="summary"]').addEventListener('click', () => {
           close();

@@ -6,7 +6,10 @@ import {
   safetyBlocked, hasSevereBp, createStrengthSession, createCoreSession,
   markSetComplete, restRemainingSeconds, isStrengthDone, isCoreDone,
   hasStrengthWorkOn, finishSession, SafetyBlockedError,
+  sessionHasCompletedSet, hasRegisteredStrength, enterCardioStep,
 } from '../src/workout.js';
+import { autoCheckin } from '../src/checkins.js';
+import { calendarMonth, weeklyCardio } from '../src/records.js';
 
 const plan = JSON.parse(readFileSync(new URL('../data/plan-data.json', import.meta.url)));
 const START = '2026-12-28';
@@ -163,4 +166,78 @@ test('开始日期之前不能建立训练', () => {
   assert.throws(() => createStrengthSession(plan, state, {
     date: '2026-12-27', workoutId: 'A', safety: OK, nowIso: NOW,
   }));
+});
+
+test('I3：提前结束的力量课完成过一组即算练过力量；单独核心不算', () => {
+  let strength = createStrengthSession(plan, makeState(), {
+    date: START, workoutId: 'A', safety: OK, nowIso: NOW,
+  });
+  strength = markSetComplete(strength, strength.exercises[0].id, 0, NOW);
+  strength = finishSession(strength, { feeling: '有点累', notes: '提前结束', nowIso: NOW });
+  assert.equal(isStrengthDone(strength), false, '只完成一组仍不是严格完成');
+  assert.equal(sessionHasCompletedSet(strength), true);
+  const state = makeState();
+  state.sessions.push(strength);
+  assert.equal(hasStrengthWorkOn(state, START), false, 'hasStrengthWorkOn 仍只认完整完成');
+  assert.equal(hasRegisteredStrength(state, START), true);
+  assert.equal(autoCheckin(state, plan, START).training, true);
+  const day = calendarMonth(state, plan, 2026, 11).days.find((item) => item.date === START);
+  assert.equal(day.training, true);
+
+  let empty = createStrengthSession(plan, makeState(), {
+    date: START, workoutId: 'A', safety: OK, nowIso: NOW,
+  });
+  empty = finishSession(empty, { feeling: '有点累', notes: '', nowIso: NOW });
+  const emptyState = makeState();
+  emptyState.sessions.push(empty);
+  assert.equal(sessionHasCompletedSet(empty), false);
+  assert.equal(hasRegisteredStrength(emptyState, START), false);
+  assert.equal(autoCheckin(emptyState, plan, START).training, false);
+  assert.equal(calendarMonth(emptyState, plan, 2026, 11).days.find((item) => item.date === START).training, false);
+
+  let core = createCoreSession(plan, makeState(), { date: START, safety: OK, nowIso: NOW });
+  core = completeExercise(core, core.coreExercises.find((item) => item.selected).id);
+  core = finishSession(core, { feeling: '刚好', notes: '', nowIso: NOW });
+  assert.equal(sessionHasCompletedSet(core), true);
+  const coreState = makeState();
+  coreState.sessions.push(core);
+  assert.equal(hasRegisteredStrength(coreState, START), false);
+  assert.equal(autoCheckin(coreState, plan, START).training, false);
+  assert.equal(calendarMonth(coreState, plan, 2026, 11).days.find((item) => item.date === START).training, false);
+});
+
+test('I3：力量课里的核心组完成也算练过力量', () => {
+  let session = createStrengthSession(plan, makeState(), {
+    date: START, workoutId: 'A', safety: OK, nowIso: NOW,
+  });
+  const coreExercise = session.coreExercises.find((item) => item.selected);
+  session = markSetComplete(session, coreExercise.id, 0, NOW);
+  assert.equal(isStrengthDone(session), false);
+  assert.equal(hasRegisteredStrength({ ...makeState(), sessions: [session] }, START), true);
+});
+
+test('M3：进入有氧步骤前结束不记默认有氧，进入后才预填并保留显式 0', () => {
+  const session = createStrengthSession(plan, makeState(), {
+    date: START, workoutId: 'A', safety: OK, nowIso: NOW,
+  });
+  assert.equal(session.cardioMinutes, null);
+  const early = finishSession(session, { feeling: '有点累', notes: '有事提前结束', nowIso: NOW });
+  const earlyState = makeState();
+  earlyState.sessions.push(early);
+  assert.equal(weeklyCardio(earlyState, START).minutes, 0);
+  assert.equal(autoCheckin(earlyState, plan, START).cardio, false);
+
+  const atCardio = enterCardioStep(session, plan);
+  assert.equal(atCardio.step, 'cardio');
+  assert.equal(atCardio.cardioMinutes, plan.workouts.A.cardioMinutes);
+  assert.equal(session.step, 'warmup', '不修改原草稿');
+  const reached = finishSession(atCardio, { feeling: '刚好', notes: '', nowIso: NOW });
+  const reachedState = makeState();
+  reachedState.sessions.push(reached);
+  assert.equal(weeklyCardio(reachedState, START).minutes, plan.workouts.A.cardioMinutes);
+  assert.equal(autoCheckin(reachedState, plan, START).cardio, true);
+
+  assert.equal(enterCardioStep({ ...session, cardioMinutes: 0 }, plan).cardioMinutes, 0);
+  assert.equal(enterCardioStep({ ...session, cardioMinutes: 8 }, plan).cardioMinutes, 8);
+  assert.equal(enterCardioStep({ ...session, step: 'cardio', cardioMinutes: 0 }, plan).cardioMinutes, 0);
 });

@@ -38,11 +38,12 @@ python -m http.server 8080
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 新建公开仓库（建议名 `mom-training`）。本仓库目前只有脚手架在 `main`，实现都在 `feat/mom-training`：先在本地把 `feat/mom-training` 合并进 `main`（`git switch main` 后 `git merge feat/mom-training`），再推送 `main`：`git push -u origin main`。
-   - 也可以不合并：直接把 `feat/mom-training` 推送到远程，只是下面 Pages 的分支要相应选成 `feat/mom-training`。
+1. 在 GitHub 新建公开仓库（建议名 `mom-training`）。先在本地关联远程仓库并推送 `main`：`git remote add origin <你的仓库地址>`，`git push -u origin main`。
+   - 如果实现还在分支上，先合并进 `main`（`git switch main` 后 `git merge feat/mom-training`），再推送 `main`。
+   - 也可以不合并：直接把实现分支推送到远程（`git push -u origin feat/mom-training`），只是下面 Pages 的分支要相应选成 `feat/mom-training`。
 2. 仓库 **Settings** → **Pages** → **Build and deployment**：Source 选 **Deploy from a branch**，分支选 `main`（或上面选择的分支），目录选 `/(root)`，保存。
 3. 等待 Pages 构建完成，访问 `https://<GitHub 用户名>.github.io/mom-training/`。
-4. 该仓库是公开的：不要提交任何个人备份、训练日志或带个人信息的配置。`.gitignore` 已忽略 `mom-training-backup-*.json` 和 `backups/`。
+4. 该仓库是公开的：不要提交任何个人备份、训练日志或带个人信息的配置。`.gitignore` 已忽略 `mom-training-backup-*.json`、`妈妈训练备份-*.json` 和 `backups/`。
 5. 静态资源更新后同步修改 `sw.js` 的 `CACHE_NAME` 版本号，避免手机继续读旧缓存。
 
 ## 图标
@@ -53,7 +54,7 @@ python -m http.server 8080
 
 - 静态计划、食物库和视频链接本身不含个人资料。
 - 训练、饮食、体重、腰围、血压和打卡记录只保存在当前设备的 `localStorage`。
-- 页面不加载第三方脚本、字体、统计或广告；仅当你主动点开动作视频时，才会加载外部视频页面。
+- 页面不加载第三方脚本、字体、统计或广告；只有你主动点击“加载视频”或外部链接时，才会加载外部视频页面。
 - AI 拍照识别没有实现；页面只给出手动估算的提示。
 
 ## 说明

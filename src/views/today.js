@@ -5,7 +5,7 @@ import {
   getDayPlan, getExercise, getProgramInfo, getWorkout, targetSets,
 } from '../schedule.js';
 import { escapeHtml } from '../ui.js';
-import { hasStrengthWorkOn } from '../workout.js';
+import { hasRegisteredStrength } from '../workout.js';
 import { beginCoreWorkout, beginStrengthWorkout } from './start-flow.js';
 import { openStretchSheet, openWalkSheet, saveRestCheckin } from './quick-actions.js';
 
@@ -52,6 +52,10 @@ function renderComplete(plan) {
       <h2>8 周计划已完成</h2>
       <p>${escapeHtml(review)}</p>
       <p class="muted">复评体重、腰围和自己的感受，再决定下一阶段重点。App 不会自动开始新的周期。</p>
+      <div class="btn-row">
+        <button type="button" class="btn" data-today-action="record-measures">记录体重/腰围</button>
+        <button type="button" class="btn secondary" data-today-action="view-history">查看训练记录</button>
+      </div>
     </section>`;
 }
 
@@ -162,7 +166,7 @@ function renderActionCard(state, day, today) {
     if (!hasDraft) {
       parts.push(`<button type="button" class="btn btn-block" data-today-action="start-strength" data-workout-id="${escapeHtml(day.workoutId)}">开始训练</button>`);
     }
-    if (hasStrengthWorkOn(state, addDays(today, -1))) {
+    if (hasRegisteredStrength(state, addDays(today, -1))) {
       parts.push('<p class="muted">昨天已练力量，今天连续两天会有点累；以身体状态为准。</p>');
     }
     parts.push('<p class="muted">开始前会先确认血压和身体状态。</p>');
@@ -203,6 +207,8 @@ function bindTodayActions(container, app, today) {
       openStretchSheet(app);
     } else if (action === 'diet') {
       app.navigate('diet');
+    } else if (action === 'record-measures' || action === 'view-history') {
+      app.navigate('records');
     }
   });
 }
@@ -245,6 +251,8 @@ export function render(container, app) {
   let headerTitle;
   if (info.phase === 'before' || info.phase === 'unset') {
     headerTitle = `未开始 · ${formatChineseDate(today)} · ${today}`;
+  } else if (info.phase === 'complete') {
+    headerTitle = `8 周计划已完成 · ${formatChineseDate(today)} · ${today}`;
   } else {
     headerTitle = `第 ${info.week} 周 · ${formatChineseDate(today)} · ${today}`;
   }
@@ -273,7 +281,7 @@ export function render(container, app) {
 
   container.innerHTML = parts.join('');
 
-  if (state.activeSession || info.phase === 'active') {
+  if (state.activeSession || info.phase === 'active' || info.phase === 'complete') {
     bindTodayActions(container, app, today);
   }
   if (info.phase === 'active') {

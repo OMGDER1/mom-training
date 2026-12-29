@@ -1,5 +1,5 @@
 import { addDays, daysBetween, toDateString, weekdayIndex } from './dates.js';
-import { isCoreDone } from './workout.js';
+import { hasRegisteredStrength, isCoreDone } from './workout.js';
 
 export function getWeekRange(startDate, date) {
   if (!startDate) return { start: date, end: date };
@@ -29,7 +29,7 @@ export function calendarMonth(state, plan, year, monthIndex) {
       date,
       dayNumber: index + 1,
       checkin: Boolean(state.checkins[date]),
-      training: state.sessions.some((session) => session.date === date && session.type === 'strength'),
+      training: hasRegisteredStrength(state, date),
       core: state.sessions.some((session) => session.date === date && isCoreDone(session)),
       diet: (state.foodLogs[date]?.length ?? 0) > 0,
     };

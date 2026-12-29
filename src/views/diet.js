@@ -15,6 +15,74 @@ const MEALS = [
 
 let selectedWeek = null;
 
+const DIET_REFERENCE_FALLBACK = {
+  kcalLow: 1300,
+  kcalHigh: 1400,
+  proteinLow: 70,
+  proteinHigh: 85,
+  salt: '盐每天不超过 5 g',
+  oil: '烹调油 25–30 g',
+  water: '饮水 1.5–2 L',
+  vegetables: '蔬菜每天 300–500 g',
+  fruit: '水果约 200 g',
+  milk: '低脂奶 300 ml',
+  handPortions: '主食一拳、蛋白质一掌、蔬菜两拳、水果一拳、油一拇指',
+  sampleDay: '早餐：燕麦 40 g + 牛奶 250 ml + 水煮蛋 1 个 + 小番茄 100 g；午餐：杂粮饭约 150 g + 清蒸鱼或鸡胸 100 g + 少油时蔬 250 g；加餐：无糖酸奶 100 g + 苹果 1 个；晚餐：红薯或玉米 150 g + 豆腐 100 g + 虾仁或瘦肉 75 g + 蔬菜 200 g',
+};
+
+function pickNumber(value, fallback) {
+  return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+}
+
+function pickText(value, fallback) {
+  return typeof value === 'string' && value.trim() !== '' ? value : fallback;
+}
+
+export function resolveDietReference(plan) {
+  const source = plan?.dietReference ?? {};
+  return {
+    kcalLow: pickNumber(source.kcalLow, DIET_REFERENCE_FALLBACK.kcalLow),
+    kcalHigh: pickNumber(source.kcalHigh, DIET_REFERENCE_FALLBACK.kcalHigh),
+    proteinLow: pickNumber(source.proteinLow, DIET_REFERENCE_FALLBACK.proteinLow),
+    proteinHigh: pickNumber(source.proteinHigh, DIET_REFERENCE_FALLBACK.proteinHigh),
+    salt: pickText(source.salt, DIET_REFERENCE_FALLBACK.salt),
+    oil: pickText(source.oil, DIET_REFERENCE_FALLBACK.oil),
+    water: pickText(source.water, DIET_REFERENCE_FALLBACK.water),
+    vegetables: pickText(source.vegetables, DIET_REFERENCE_FALLBACK.vegetables),
+    fruit: pickText(source.fruit, DIET_REFERENCE_FALLBACK.fruit),
+    milk: pickText(source.milk, DIET_REFERENCE_FALLBACK.milk),
+    handPortions: pickText(source.handPortions, DIET_REFERENCE_FALLBACK.handPortions),
+    sampleDay: pickText(source.sampleDay, DIET_REFERENCE_FALLBACK.sampleDay),
+  };
+}
+
+export function renderDietReference(plan) {
+  const reference = resolveDietReference(plan);
+  const targets = [
+    `热量 ${reference.kcalLow}–${reference.kcalHigh} 千卡`,
+    `蛋白质 ${reference.proteinLow}–${reference.proteinHigh} g`,
+    reference.salt,
+    reference.oil,
+    reference.water,
+    reference.vegetables,
+    reference.fruit,
+    reference.milk,
+  ].map((line) => `<li>${escapeHtml(line)}</li>`).join('');
+  return `
+    <details class="card diet-reference">
+      <summary>计划里的参考吃法</summary>
+      <div class="diet-reference-body">
+        <h2>每日参考</h2>
+        <ul class="reference-list">${targets}</ul>
+        <h2>手估量</h2>
+        <p>${escapeHtml(reference.handPortions)}</p>
+        <h2>示例一天</h2>
+        <p>${escapeHtml(reference.sampleDay)}</p>
+        <p class="muted">只作参考，不会自动加入记录；每日目标以今日进度为准，可在设置里修改。</p>
+      </div>
+    </details>`;
+}
+
 function mealLabel(meal) {
   return MEALS.find((item) => item.key === meal)?.label ?? meal;
 }
@@ -56,10 +124,11 @@ function renderWeekCard(state, plan, startDate, today) {
     </section>`;
 }
 
-function renderProgressCard(state, today) {
+function renderProgressCard(state, today, plan) {
   const totals = dayTotals(state, today);
   const kcalTarget = state.settings.kcalTarget;
   const proteinTarget = state.settings.proteinTarget;
+  const reference = resolveDietReference(plan);
   const kcalPct = barPercent(totals.kcal, kcalTarget);
   const proteinPct = barPercent(totals.protein, proteinTarget);
   return `
@@ -78,6 +147,7 @@ function renderProgressCard(state, today) {
         </div>
       </div>
       <p class="muted">食物热量为估算，看一周趋势即可。</p>
+      <p class="muted reference-range">计划参考范围：${reference.kcalLow}–${reference.kcalHigh} 千卡 / 蛋白质 ${reference.proteinLow}–${reference.proteinHigh} g（这是计划里的参考，不是你的目标；每日目标按上面显示的数字来，可在设置里修改）</p>
     </section>`;
 }
 
@@ -348,7 +418,8 @@ export function render(container, app) {
     </header>`,
   ];
   if (startDate) parts.push(renderWeekCard(state, plan, startDate, today));
-  parts.push(renderProgressCard(state, today));
+  parts.push(renderProgressCard(state, today, plan));
+  parts.push(renderDietReference(plan));
   for (const meal of MEALS) {
     parts.push(renderMealCard(
       meal,

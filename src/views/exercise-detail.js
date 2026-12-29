@@ -5,7 +5,7 @@ function linkHtml(url, label) {
   return `<p><a class="text-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a></p>`;
 }
 
-function renderVideo(video, online, exerciseName) {
+export function renderVideo(video, online, exerciseName) {
   const parts = [];
   if (!online) {
     parts.push('<p class="muted">当前没有网络，视频需要联网后播放；按上面的要点练习</p>');
@@ -13,14 +13,16 @@ function renderVideo(video, online, exerciseName) {
     return parts.join('');
   }
   if (video.embedUrl) {
-    parts.push(`<div class="video-frame">
-      <iframe src="${escapeHtml(video.embedUrl)}" title="${escapeHtml(exerciseName)} 视频" loading="lazy" allowfullscreen referrerpolicy="no-referrer"></iframe>
+    // 不在打开动作详情时自动加载 iframe，必须由用户点击“加载视频”才联网。
+    parts.push(`<div class="video-placeholder">
+      <p class="muted">视频不会自动加载；点下面的按钮才会联网播放。</p>
+      <button type="button" class="btn btn-block" data-load-video>加载视频</button>
     </div>`);
     if (video.externalUrl) {
-      parts.push(linkHtml(video.externalUrl, '如果打不开，在 B 站打开视频'));
+      parts.push(linkHtml(video.externalUrl, '去 B 站看'));
     }
   } else if (video.externalUrl) {
-    parts.push(linkHtml(video.externalUrl, '在 B 站打开视频'));
+    parts.push(linkHtml(video.externalUrl, '去 B 站看'));
   } else {
     parts.push('<p class="muted">暂时没有可用视频，请按要点练习</p>');
   }
@@ -28,6 +30,23 @@ function renderVideo(video, online, exerciseName) {
     parts.push(linkHtml(video.searchUrl, '在 B 站搜索这个动作'));
   }
   return parts.join('');
+}
+
+export function buildVideoFrame(embedUrl, exerciseName) {
+  return `<div class="video-frame">
+      <iframe src="${escapeHtml(embedUrl)}" title="${escapeHtml(exerciseName)} 视频" loading="lazy" allowfullscreen referrerpolicy="no-referrer"></iframe>
+    </div>`;
+}
+
+export function mountVideoPlaceholder(root, { embedUrl, exerciseName } = {}) {
+  if (!root || !embedUrl) return;
+  root.addEventListener('click', (event) => {
+    const button = event.target?.closest?.('[data-load-video]');
+    if (!button) return;
+    const holder = button.closest?.('.video-placeholder');
+    if (!holder || holder.querySelector('iframe')) return;
+    holder.innerHTML = buildVideoFrame(embedUrl, exerciseName);
+  });
 }
 
 function renderExtra(exercise) {
@@ -59,6 +78,7 @@ export function openExerciseDetail(app, exerciseId) {
     return;
   }
   const video = app.data?.videos?.[exerciseId] ?? {};
+  const exerciseName = exercise.name ?? '动作';
   const online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
   const cues = Array.isArray(exercise.cues)
     ? exercise.cues
@@ -76,9 +96,12 @@ export function openExerciseDetail(app, exerciseId) {
         ${renderExtra(exercise)}
         <section class="exercise-media">
           <h3>视频</h3>
-          ${renderVideo(video, online, exercise.name ?? '动作')}
+          ${renderVideo(video, online, exerciseName)}
           <p class="muted">视频来自外部公开链接，打开时才联网。</p>
         </section>
       </div>`,
+    onMount(body) {
+      mountVideoPlaceholder(body, { embedUrl: video.embedUrl, exerciseName });
+    },
   });
 }

@@ -24,7 +24,7 @@ test('公开的静态计划不包含用户记录字段', () => {
 test('仓库不包含备份或额外的 JSON 个人记录', () => {
   const files = trackedFiles();
   assert.equal(
-    files.some((file) => /(^|\/)mom-training-backup-|(^|\/)backups\//.test(file)),
+    files.some((file) => /(^|\/)(mom-training-backup-|妈妈训练备份-).*\.json$|(^|\/)backups\//.test(file)),
     false,
     '备份文件不能进入公开仓库',
   );
@@ -32,6 +32,22 @@ test('仓库不包含备份或额外的 JSON 个人记录', () => {
     files.filter((file) => file.endsWith('.json')).sort(),
     ['data/foods.json', 'data/plan-data.json', 'data/videos.json', 'package.json'].sort(),
   );
+});
+
+test('.gitignore 忽略英文和中文命名的备份文件及备份目录', () => {
+  const ignored = readText('.gitignore').split(/\r?\n/).map((line) => line.trim());
+  for (const pattern of ['mom-training-backup-*.json', '妈妈训练备份-*.json', 'backups/']) {
+    assert.ok(ignored.includes(pattern), `.gitignore 应包含 ${pattern}`);
+  }
+});
+
+test('git 实际忽略中英文命名的备份文件', () => {
+  for (const name of ['mom-training-backup-2026-12-29.json', '妈妈训练备份-2026-12-29.json']) {
+    assert.doesNotThrow(
+      () => execFileSync('git', ['check-ignore', '-q', name], { cwd: ROOT }),
+      `${name} 应被 .gitignore 忽略`,
+    );
+  }
 });
 
 test('页面和源码不加载外部脚本/字体/统计，也不上传数据', () => {

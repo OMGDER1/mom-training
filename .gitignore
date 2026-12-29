@@ -3,4 +3,5 @@ node_modules/
 Thumbs.db
 *.log
 mom-training-backup-*.json
+妈妈训练备份-*.json
 backups/

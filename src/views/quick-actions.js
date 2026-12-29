@@ -2,14 +2,25 @@ import { toDateString } from '../dates.js';
 import { getCheckinForDisplay, saveCheckin } from '../checkins.js';
 import { makeId } from '../ids.js';
 import { escapeHtml } from '../ui.js';
+import { hasSevereBp } from '../workout.js';
+
+const SAFETY_FALLBACK = '出现胸痛、胸闷、头晕、眼前发黑、异常气短、心悸、冷汗或关节剧痛时立即停止，必要时就医。';
+const HIGH_BP_REMINDER = '今天已记录到 160/100 mmHg 或更高的血压：先休息，别急着活动；如医生另有安排，按医生意见。';
+
+function safetyHint(app) {
+  return app.data?.plan?.safety?.symptoms || SAFETY_FALLBACK;
+}
 
 export function openWalkSheet(app, { date = toDateString(new Date()), defaultMinutes = 25 } = {}) {
   const initialMinutes = Number.isFinite(defaultMinutes) ? defaultMinutes : 25;
+  const severeBp = hasSevereBp(app.store.getState(), date);
   app.showSheet({
     title: '记录快走',
     content: `
       <form id="walk-form" autocomplete="off" novalidate>
         <p class="muted">日期：${escapeHtml(date)}</p>
+        <p class="safety-line" role="note">${escapeHtml(safetyHint(app))}</p>
+        ${severeBp ? `<p class="safety-line safety-bp" role="note">${escapeHtml(HIGH_BP_REMINDER)}</p>` : ''}
         <div class="field">
           <label for="walk-minutes">分钟数（必填）</label>
           <input id="walk-minutes" name="minutes" type="number" inputmode="numeric" min="1" max="300" step="1" value="${escapeHtml(initialMinutes)}" required>
@@ -73,6 +84,8 @@ export function saveRestCheckin(app, date) {
 
 export function openStretchSheet(app) {
   const stretch = app.data.plan.stretch ?? [];
+  const today = toDateString(new Date());
+  const severeBp = hasSevereBp(app.store.getState(), today);
   const items = stretch
     .map((item) => `<li>${escapeHtml(item)}</li>`)
     .join('');
@@ -81,7 +94,9 @@ export function openStretchSheet(app) {
     content: `
       <p class="muted">每个动作 20–30 秒，不痛为准。</p>
       <ul class="steps">${items}</ul>
-      <p class="muted">只拉到舒服的范围，出现疼痛就停下。</p>`,
+      <p class="muted">只拉到舒服的范围，出现疼痛就停下。</p>
+      <p class="safety-line" role="note">${escapeHtml(safetyHint(app))}</p>
+      ${severeBp ? `<p class="safety-line safety-bp" role="note">${escapeHtml(HIGH_BP_REMINDER)}</p>` : ''}`,
   });
 }
 

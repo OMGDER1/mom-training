@@ -42,6 +42,31 @@ export function hasStrengthWorkOn(state, date) {
   return state.sessions.some((session) => session.date === date && isStrengthDone(session));
 }
 
+// 只要在力量课里完成过至少一组（含核心组）就算当天练过力量；
+// 单独的核心课不算。isStrengthDone 仍用于“整节课全部达标”的判断。
+export function sessionHasCompletedSet(session) {
+  const exercises = [...(session?.exercises ?? []), ...(session?.coreExercises ?? [])];
+  return exercises.some((exercise) =>
+    (exercise.sets ?? []).some((set) => set.completed));
+}
+
+export function hasRegisteredStrength(state, date) {
+  return (state.sessions ?? []).some((session) =>
+    session.date === date
+    && session.type === 'strength'
+    && sessionHasCompletedSet(session));
+}
+
+// 只有进入有氧步骤时才预填计划默认分钟；提前结束的草稿保持 null，不记有氧。
+export function enterCardioStep(session, plan) {
+  const next = structuredClone(session);
+  next.step = 'cardio';
+  if (next.cardioMinutes == null) {
+    next.cardioMinutes = plan.workouts?.[next.workoutId]?.cardioMinutes ?? 0;
+  }
+  return next;
+}
+
 export function restRemainingSeconds(restEndsAt, nowMs) {
   if (!restEndsAt) return 0;
   return Math.max(0, Math.ceil((Date.parse(restEndsAt) - nowMs) / 1000));
@@ -155,7 +180,7 @@ export function createStrengthSession(plan, state, {
     safety,
     warmupDone: plan.warmup.map(() => false),
     stretchDone: plan.stretch.map(() => false),
-    cardioMinutes: workout.cardioMinutes,
+    cardioMinutes: null,
     exercises,
     coreExercises: buildCoreExercises(plan, state, info.week),
   };

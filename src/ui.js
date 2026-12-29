@@ -14,6 +14,8 @@ const ICONS = {
 const openSheets = [];
 let toastTimer = null;
 
+const FOCUSABLE_SELECTOR = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+
 export function icon(name) {
   return ICONS[name] ?? ICONS.today;
 }
@@ -81,11 +83,34 @@ export function showSheet({ title = '', content = '', onMount, onClose, dismissi
   backdrop.appendChild(sheet);
 
   function handleKeydown(event) {
-    if (event.key !== 'Escape') return;
     const top = openSheets[openSheets.length - 1];
-    if (!top || top !== entry || !entry.dismissible) return;
-    event.preventDefault();
-    close();
+    if (!top || top !== entry) return;
+    if (event.key === 'Escape') {
+      if (!entry.dismissible) return;
+      event.preventDefault();
+      close();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusables = [...sheet.querySelectorAll(FOCUSABLE_SELECTOR)]
+      .filter((node) => !node.hidden && node.getAttribute('aria-hidden') !== 'true');
+    if (focusables.length === 0) {
+      event.preventDefault();
+      sheet.focus({ preventScroll: true });
+      return;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey) {
+      if (active === first || !sheet.contains(active)) {
+        event.preventDefault();
+        last.focus({ preventScroll: true });
+      }
+    } else if (active === last || !sheet.contains(active)) {
+      event.preventDefault();
+      first.focus({ preventScroll: true });
+    }
   }
 
   backdrop.addEventListener('click', (event) => {
@@ -98,9 +123,7 @@ export function showSheet({ title = '', content = '', onMount, onClose, dismissi
 
   if (typeof onMount === 'function') onMount(body, close);
 
-  const focusTarget = sheet.querySelector(
-    'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
-  );
+  const focusTarget = sheet.querySelector(FOCUSABLE_SELECTOR);
   (focusTarget ?? sheet).focus({ preventScroll: true });
 
   return entry;
