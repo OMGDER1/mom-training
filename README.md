@@ -38,8 +38,9 @@ python -m http.server 8080
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 新建公开仓库（建议名 `mom-training`），把本仓库 push 上去。
-2. 仓库 **Settings** → **Pages** → **Build and deployment**：Source 选 **Deploy from a branch**，分支选 `main`，目录选 `/(root)`，保存。
+1. 在 GitHub 新建公开仓库（建议名 `mom-training`）。本仓库目前只有脚手架在 `main`，实现都在 `feat/mom-training`：先在本地把 `feat/mom-training` 合并进 `main`（`git switch main` 后 `git merge feat/mom-training`），再推送 `main`：`git push -u origin main`。
+   - 也可以不合并：直接把 `feat/mom-training` 推送到远程，只是下面 Pages 的分支要相应选成 `feat/mom-training`。
+2. 仓库 **Settings** → **Pages** → **Build and deployment**：Source 选 **Deploy from a branch**，分支选 `main`（或上面选择的分支），目录选 `/(root)`，保存。
 3. 等待 Pages 构建完成，访问 `https://<GitHub 用户名>.github.io/mom-training/`。
 4. 该仓库是公开的：不要提交任何个人备份、训练日志或带个人信息的配置。`.gitignore` 已忽略 `mom-training-backup-*.json` 和 `backups/`。
 5. 静态资源更新后同步修改 `sw.js` 的 `CACHE_NAME` 版本号，避免手机继续读旧缓存。
@@ -57,4 +58,4 @@ python -m http.server 8080
 
 ## 说明
 
-视频链接和食物库会随实现补充；如发现链接失效，请按视频数据中的搜索关键词自行查找替代视频，不要改训练计划。
+视频链接和食物库已包含在当前版本中；如发现链接失效，请按视频数据中的搜索关键词自行查找替代视频，不要改训练计划。
