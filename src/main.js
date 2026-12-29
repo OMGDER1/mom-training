@@ -7,14 +7,17 @@ import * as todayView from './views/today.js';
 import * as trainingView from './views/training.js';
 import * as sessionView from './views/session.js';
 import * as dietView from './views/diet.js';
+import * as recordsView from './views/records.js';
+import * as settingsView from './views/settings.js';
 
 const SAVE_ERROR = '保存失败，请检查手机存储空间后重试。';
 
-// 最终顺序：今日、训练、饮食、记录。后续任务按顺序把视图注册进来。
+// 底栏顺序：今日、训练、饮食、记录。settings 不在底栏，但可以通过哈希路由进入。
 const TABS = [
   { route: 'today', label: '今日', icon: 'today' },
   { route: 'training', label: '训练', icon: 'training' },
   { route: 'diet', label: '饮食', icon: 'diet' },
+  { route: 'records', label: '记录', icon: 'records' },
 ];
 
 const VIEWS = {
@@ -22,6 +25,8 @@ const VIEWS = {
   training: trainingView.render,
   session: sessionView.render,
   diet: dietView.render,
+  records: recordsView.render,
+  settings: settingsView.render,
 };
 
 async function loadData() {
