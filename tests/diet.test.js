@@ -77,6 +77,18 @@ test('每日合计按餐次和全天计算', () => {
   assert.equal(totals.byMeal.lunch.protein, 3.9);
 });
 
+test('餐次蛋白合计保留 1 位小数，不出现浮点尾数', () => {
+  const A = { id: 'p11', name: '蛋白测试甲', aliases: [], kcalPer100g: 100, proteinPer100g: 11, portions: [] };
+  const B = { id: 'p22', name: '蛋白测试乙', aliases: [], kcalPer100g: 100, proteinPer100g: 22, portions: [] };
+  let state = createInitialState();
+  state = addFoodEntry(state, '2026-12-28', 'lunch', A, 10, 'x'); // 1.1 g 蛋白
+  state = addFoodEntry(state, '2026-12-28', 'lunch', B, 10, 'x'); // 2.2 g 蛋白
+  const totals = dayTotals(state, '2026-12-28');
+  // 原始浮点累加 1.1 + 2.2 === 3.3000000000000003，必须四舍五入为 3.3
+  assert.equal(totals.byMeal.lunch.protein, 3.3);
+  assert.equal(totals.protein, 3.3);
+});
+
 test('7 天趋势只对有记录的天算平均', () => {
   let state = createInitialState();
   state = addFoodEntry(state, '2026-12-28', 'breakfast', EGG, 100, 'x');

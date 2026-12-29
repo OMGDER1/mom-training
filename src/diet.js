@@ -3,6 +3,10 @@ import { makeId } from './ids.js';
 
 const MEALS = ['breakfast', 'lunch', 'dinner', 'snack'];
 
+function roundProtein(value) {
+  return Math.round(value * 10) / 10;
+}
+
 export function searchFoods(foods, query) {
   const q = String(query ?? '').trim().toLowerCase();
   if (!q) return foods.slice(0, 30);
@@ -67,7 +71,10 @@ export function dayTotals(state, date) {
       byMeal[entry.meal].protein += entry.protein;
     }
   }
-  return { kcal, protein: Math.round(protein * 10) / 10, byMeal };
+  for (const meal of MEALS) {
+    byMeal[meal].protein = roundProtein(byMeal[meal].protein);
+  }
+  return { kcal, protein: roundProtein(protein), byMeal };
 }
 
 export function getCalorieTrend(state, endDate) {
