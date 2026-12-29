@@ -245,3 +245,9 @@ if (typeof document !== 'undefined' && document.getElementById('app')) {
     console.error('启动失败', error);
   });
 }
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(new URL('../sw.js', import.meta.url)).catch(() => {});
+  });
+}
