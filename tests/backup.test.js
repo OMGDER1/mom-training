@@ -62,3 +62,19 @@ test('summarizeState 只把有食物的日期算作 foodDays', () => {
   assert.equal(summary.foodDays, 1);
   assert.equal(summary.hasDraft, false);
 });
+
+test('parseBackup 对 foodLogs 值为 null 的坏数据返回 ok:false 而不是抛错', () => {
+  const state = createInitialState();
+  state.foodLogs['2026-12-28'] = null;
+  const result = parseBackup(JSON.stringify({
+    format: 'mom-training-backup', schemaVersion: 1, data: state,
+  }));
+  assert.equal(result.ok, false);
+  assert.match(result.error, /foodLogs/);
+});
+
+test('summarizeState 忽略非数组的 foodLogs 值', () => {
+  const state = sampleState();
+  state.foodLogs['2026-12-28'] = null;
+  assert.equal(summarizeState(state).foodDays, 0);
+});

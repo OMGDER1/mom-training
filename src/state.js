@@ -69,6 +69,16 @@ export function validateState(state) {
   for (const field of ['checkins', 'foodLogs']) {
     if (!isPlainObject(state[field])) errors.push(`${field} 必须是对象`);
   }
+  if (isPlainObject(state.foodLogs)) {
+    for (const [date, entries] of Object.entries(state.foodLogs)) {
+      if (!Array.isArray(entries)) errors.push(`foodLogs.${date} 必须是数组`);
+    }
+  }
+  if (isPlainObject(state.checkins)) {
+    for (const [date, checkin] of Object.entries(state.checkins)) {
+      if (!isPlainObject(checkin)) errors.push(`checkins.${date} 必须是对象`);
+    }
+  }
   if (state.lastBackupAt !== null && typeof state.lastBackupAt !== 'string') {
     errors.push('lastBackupAt 必须是 null 或字符串');
   }

@@ -56,3 +56,17 @@ test('loadState 在损坏数据时抛 StateReadError，不静默重置', () => {
   const storage = memoryStorage({ [STORAGE_KEY]: '{bad json' });
   assert.throws(() => loadState(storage), /无法读取/);
 });
+
+test('validateState 拒绝非数组的 foodLogs 值和非对象的 checkins 值', () => {
+  const badFood = createInitialState();
+  badFood.foodLogs['2026-12-28'] = null;
+  const foodResult = validateState(badFood);
+  assert.equal(foodResult.ok, false);
+  assert.ok(foodResult.errors.some((error) => error.includes('foodLogs')));
+
+  const badCheckin = createInitialState();
+  badCheckin.checkins['2026-12-28'] = null;
+  const checkinResult = validateState(badCheckin);
+  assert.equal(checkinResult.ok, false);
+  assert.ok(checkinResult.errors.some((error) => error.includes('checkins')));
+});

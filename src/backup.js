@@ -24,7 +24,7 @@ export function parseBackup(text) {
 export function summarizeState(state) {
   return {
     sessions: state.sessions.length,
-    foodDays: Object.values(state.foodLogs).filter((entries) => entries.length > 0).length,
+    foodDays: Object.values(state.foodLogs).filter((entries) => Array.isArray(entries) && entries.length > 0).length,
     weights: state.weights.length,
     waists: state.waists.length,
     bpLogs: state.bpLogs.length,
