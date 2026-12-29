@@ -6,6 +6,7 @@ import * as welcomeView from './views/welcome.js';
 import * as todayView from './views/today.js';
 import * as trainingView from './views/training.js';
 import * as sessionView from './views/session.js';
+import * as dietView from './views/diet.js';
 
 const SAVE_ERROR = '保存失败，请检查手机存储空间后重试。';
 
@@ -13,12 +14,14 @@ const SAVE_ERROR = '保存失败，请检查手机存储空间后重试。';
 const TABS = [
   { route: 'today', label: '今日', icon: 'today' },
   { route: 'training', label: '训练', icon: 'training' },
+  { route: 'diet', label: '饮食', icon: 'diet' },
 ];
 
 const VIEWS = {
   today: todayView.render,
   training: trainingView.render,
   session: sessionView.render,
+  diet: dietView.render,
 };
 
 async function loadData() {

@@ -124,6 +124,7 @@ function renderNutritionCard(state, today) {
           <span style="width: ${proteinPct}%"></span>
         </div>
       </div>
+      <button type="button" class="btn btn-block" data-today-action="diet" style="margin-top: 14px;">记录饮食</button>
     </section>`;
 }
 
@@ -200,6 +201,8 @@ function bindTodayActions(container, app, today) {
       beginCoreWorkout(app, { date: today });
     } else if (action === 'stretch') {
       openStretchSheet(app);
+    } else if (action === 'diet') {
+      app.navigate('diet');
     }
   });
 }

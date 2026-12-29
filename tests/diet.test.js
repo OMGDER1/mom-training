@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createInitialState } from '../src/state.js';
 import {
   searchFoods, calcNutrition, addFoodEntry, removeFoodEntry,
-  addCustomFood, dayTotals, getCalorieTrend,
+  addCustomFood, dayTotals, getCalorieTrend, weekDietSummary,
 } from '../src/diet.js';
 
 const EGG = {
@@ -100,4 +100,20 @@ test('7 天趋势只对有记录的天算平均', () => {
   assert.equal(trend.days.find((d) => d.date === '2026-12-27').hasEntries, false);
   assert.equal(trend.average, 188);
   assert.equal(getCalorieTrend(createInitialState(), '2026-12-29').average, null);
+});
+
+test('周饮食汇总只统计有记录的天并计蛋白达标', () => {
+  const egg2 = {
+    id: 'egg2', name: '鸡蛋', aliases: [],
+    kcalPer100g: 144, proteinPer100g: 13.3,
+    portions: [{ label: '1个', grams: 50 }],
+  };
+  let state = createInitialState();
+  state = addFoodEntry(state, '2026-12-28', 'breakfast', egg2, 100, 'x');
+  state = addFoodEntry(state, '2026-12-30', 'breakfast', egg2, 600, 'x');
+  state.foodLogs['2026-12-29'] = [];
+  assert.deepEqual(weekDietSummary(state, '2026-12-28', 1, 78), {
+    recordedDays: 2,
+    proteinDays: 1,
+  });
 });

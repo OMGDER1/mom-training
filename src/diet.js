@@ -95,3 +95,15 @@ export function getCalorieTrend(state, endDate) {
       : null,
   };
 }
+
+export function weekDietSummary(state, startDate, week, proteinTarget) {
+  let recordedDays = 0;
+  let proteinDays = 0;
+  for (let index = 0; index < 7; index += 1) {
+    const date = addDays(startDate, (week - 1) * 7 + index);
+    if ((state.foodLogs[date] ?? []).length === 0) continue;
+    recordedDays += 1;
+    if (dayTotals(state, date).protein >= proteinTarget) proteinDays += 1;
+  }
+  return { recordedDays, proteinDays };
+}
