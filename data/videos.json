@@ -1,0 +1,92 @@
+{
+  "leg-press": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1Ep4y1o7n9",
+    "externalUrl": "https://www.bilibili.com/video/BV1Ep4y1o7n9/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E5%9D%90%E5%A7%BF%E8%85%BF%E4%B8%BE%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "row-machine": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1BJ411R7fV",
+    "externalUrl": "https://www.bilibili.com/video/BV1BJ411R7fV/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E5%9D%90%E5%A7%BF%E5%88%92%E8%88%B9%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "chest-press": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1AC411x7np",
+    "externalUrl": "https://www.bilibili.com/video/BV1AC411x7np/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E5%9D%90%E5%A7%BF%E8%83%B8%E6%8E%A8%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "glute-bridge": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1kF411F7YG",
+    "externalUrl": "https://www.bilibili.com/video/BV1kF411F7YG/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E8%87%80%E6%A1%A5%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "calf-raise": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1Vs421M7gV",
+    "externalUrl": "https://www.bilibili.com/video/BV1Vs421M7gV/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E7%AB%99%E5%A7%BF%E6%8F%90%E8%B8%B5%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "rdl": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1mTSkBHErk",
+    "externalUrl": "https://www.bilibili.com/video/BV1mTSkBHErk/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E5%93%91%E9%93%83%E7%BD%97%E9%A9%AC%E5%B0%BC%E4%BA%9A%E7%A1%AC%E6%8B%89%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "lat-pulldown": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1oa4y1z73J",
+    "externalUrl": "https://www.bilibili.com/video/BV1oa4y1z73J/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E9%AB%98%E4%BD%8D%E4%B8%8B%E6%8B%89%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "shoulder-press": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1WsrMBYELg",
+    "externalUrl": "https://www.bilibili.com/video/BV1WsrMBYELg/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E5%9D%90%E5%A7%BF%E5%93%91%E9%93%83%E8%82%A9%E6%8E%A8%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "split-squat": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1fs4y1k7BP",
+    "externalUrl": "https://www.bilibili.com/video/BV1fs4y1k7BP/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E6%89%B6%E5%A2%99%E5%88%86%E8%85%BF%E8%B9%B2%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "clamshell": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV19x3P6cEBm",
+    "externalUrl": "https://www.bilibili.com/video/BV19x3P6cEBm/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E8%9A%8C%E5%BC%8F%E5%BC%80%E5%90%88%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "goblet-squat": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1TT4y1p7YR",
+    "externalUrl": "https://www.bilibili.com/video/BV1TT4y1p7YR/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E9%AB%98%E8%84%9A%E6%9D%AF%E6%B7%B1%E8%B9%B2%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "row-wide": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV168USz1Ew8",
+    "externalUrl": "https://www.bilibili.com/video/BV168USz1Ew8/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E5%99%A8%E6%A2%B0%E5%88%92%E8%88%B9%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "hip-thrust": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1AJ4m1v7kG",
+    "externalUrl": "https://www.bilibili.com/video/BV1AJ4m1v7kG/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E8%87%80%E6%8E%A8%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "reverse-fly": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1F1zAYEEfV",
+    "externalUrl": "https://www.bilibili.com/video/BV1F1zAYEEfV/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E5%9D%90%E5%A7%BF%E5%8F%8D%E5%90%91%E9%A3%9E%E9%B8%9F%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "single-leg-balance": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1UCBjYAEyN",
+    "externalUrl": "https://www.bilibili.com/video/BV1UCBjYAEyN/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E5%8D%95%E8%85%BF%E7%AB%99%E7%AB%8B%E5%B9%B3%E8%A1%A1%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "dead-bug": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1RXdUBiEsa",
+    "externalUrl": "https://www.bilibili.com/video/BV1RXdUBiEsa/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E6%AD%BB%E8%99%AB%E5%BC%8F%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "bird-dog": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1dAZqYUEFX",
+    "externalUrl": "https://www.bilibili.com/video/BV1dAZqYUEFX/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E9%B8%9F%E7%8B%97%E5%BC%8F%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  },
+  "plank": {
+    "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1Q34y1j79r",
+    "externalUrl": "https://www.bilibili.com/video/BV1Q34y1j79r/",
+    "searchUrl": "https://search.bilibili.com/all?keyword=%E5%B9%B3%E6%9D%BF%E6%94%AF%E6%92%91%20%E6%AD%A3%E7%A1%AE%E5%8A%A8%E4%BD%9C"
+  }
+}

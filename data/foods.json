@@ -1,0 +1,2818 @@
+[
+  {
+    "id": "white-rice",
+    "name": "白米饭",
+    "aliases": [
+      "白饭",
+      "大米饭"
+    ],
+    "kcalPer100g": 116,
+    "proteinPer100g": 2.6,
+    "portions": [
+      {
+        "label": "1小碗",
+        "grams": 150
+      },
+      {
+        "label": "1大碗",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "brown-rice",
+    "name": "糙米饭",
+    "aliases": [
+      "糙米"
+    ],
+    "kcalPer100g": 111,
+    "proteinPer100g": 2.6,
+    "portions": [
+      {
+        "label": "1小碗",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "millet-porridge",
+    "name": "小米粥",
+    "aliases": [
+      "小米稀饭"
+    ],
+    "kcalPer100g": 46,
+    "proteinPer100g": 1.4,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "rice-porridge",
+    "name": "白粥",
+    "aliases": [
+      "大米粥",
+      "稀饭"
+    ],
+    "kcalPer100g": 46,
+    "proteinPer100g": 1.1,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "oats",
+    "name": "燕麦片",
+    "aliases": [
+      "燕麦"
+    ],
+    "kcalPer100g": 377,
+    "proteinPer100g": 13.5,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 40
+      },
+      {
+        "label": "1勺",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "whole-wheat-bread",
+    "name": "全麦面包",
+    "aliases": [
+      "全麦吐司"
+    ],
+    "kcalPer100g": 246,
+    "proteinPer100g": 9,
+    "portions": [
+      {
+        "label": "1片",
+        "grams": 35
+      },
+      {
+        "label": "2片",
+        "grams": 70
+      }
+    ]
+  },
+  {
+    "id": "white-bread",
+    "name": "白面包",
+    "aliases": [
+      "吐司"
+    ],
+    "kcalPer100g": 265,
+    "proteinPer100g": 9,
+    "portions": [
+      {
+        "label": "1片",
+        "grams": 35
+      }
+    ]
+  },
+  {
+    "id": "mantou",
+    "name": "馒头",
+    "aliases": [
+      "白馒头",
+      "馍"
+    ],
+    "kcalPer100g": 223,
+    "proteinPer100g": 7,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "whole-wheat-mantou",
+    "name": "全麦馒头",
+    "aliases": [],
+    "kcalPer100g": 210,
+    "proteinPer100g": 8,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "huajuan",
+    "name": "花卷",
+    "aliases": [],
+    "kcalPer100g": 217,
+    "proteinPer100g": 6.4,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 60
+      }
+    ]
+  },
+  {
+    "id": "pork-bun",
+    "name": "猪肉包子",
+    "aliases": [
+      "肉包",
+      "大肉包"
+    ],
+    "kcalPer100g": 227,
+    "proteinPer100g": 8,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "veggie-bun",
+    "name": "素包子",
+    "aliases": [
+      "菜包"
+    ],
+    "kcalPer100g": 180,
+    "proteinPer100g": 6.5,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "pork-cabbage-dumpling",
+    "name": "猪肉白菜饺子",
+    "aliases": [
+      "饺子",
+      "水饺"
+    ],
+    "kcalPer100g": 218,
+    "proteinPer100g": 8.5,
+    "portions": [
+      {
+        "label": "10个",
+        "grams": 200
+      },
+      {
+        "label": "1个",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "boiled-noodles",
+    "name": "煮面条",
+    "aliases": [
+      "汤面",
+      "面条"
+    ],
+    "kcalPer100g": 110,
+    "proteinPer100g": 3.5,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "dried-noodles",
+    "name": "挂面",
+    "aliases": [
+      "干面条"
+    ],
+    "kcalPer100g": 348,
+    "proteinPer100g": 10.5,
+    "portions": [
+      {
+        "label": "1把",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "cooked-rice-noodles",
+    "name": "煮米粉",
+    "aliases": [
+      "米粉",
+      "米线"
+    ],
+    "kcalPer100g": 110,
+    "proteinPer100g": 1.8,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "boiled-corn",
+    "name": "煮玉米",
+    "aliases": [
+      "玉米",
+      "甜玉米"
+    ],
+    "kcalPer100g": 112,
+    "proteinPer100g": 4,
+    "portions": [
+      {
+        "label": "1根",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "steamed-sweet-potato",
+    "name": "蒸红薯",
+    "aliases": [
+      "红薯",
+      "地瓜"
+    ],
+    "kcalPer100g": 86,
+    "proteinPer100g": 1.6,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "steamed-purple-potato",
+    "name": "蒸紫薯",
+    "aliases": [
+      "紫薯"
+    ],
+    "kcalPer100g": 82,
+    "proteinPer100g": 1.5,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "steamed-potato",
+    "name": "蒸土豆",
+    "aliases": [
+      "土豆",
+      "马铃薯"
+    ],
+    "kcalPer100g": 77,
+    "proteinPer100g": 2,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "steamed-yam",
+    "name": "蒸山药",
+    "aliases": [
+      "山药"
+    ],
+    "kcalPer100g": 57,
+    "proteinPer100g": 1.9,
+    "portions": [
+      {
+        "label": "1段",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "pumpkin",
+    "name": "南瓜",
+    "aliases": [
+      "倭瓜"
+    ],
+    "kcalPer100g": 26,
+    "proteinPer100g": 1,
+    "portions": [
+      {
+        "label": "1块",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "taro",
+    "name": "芋头",
+    "aliases": [
+      "芋艿"
+    ],
+    "kcalPer100g": 81,
+    "proteinPer100g": 2.2,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "cooked-pasta",
+    "name": "煮意大利面",
+    "aliases": [
+      "意面",
+      "通心粉"
+    ],
+    "kcalPer100g": 131,
+    "proteinPer100g": 5,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "cooked-soba",
+    "name": "煮荞麦面",
+    "aliases": [
+      "荞麦面"
+    ],
+    "kcalPer100g": 99,
+    "proteinPer100g": 5.1,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "youtiao",
+    "name": "油条",
+    "aliases": [],
+    "kcalPer100g": 388,
+    "proteinPer100g": 6.9,
+    "portions": [
+      {
+        "label": "1根",
+        "grams": 70
+      }
+    ]
+  },
+  {
+    "id": "sesame-cake",
+    "name": "烧饼",
+    "aliases": [
+      "芝麻烧饼"
+    ],
+    "kcalPer100g": 326,
+    "proteinPer100g": 8,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "scallion-pancake",
+    "name": "手抓饼",
+    "aliases": [
+      "葱油饼"
+    ],
+    "kcalPer100g": 306,
+    "proteinPer100g": 6,
+    "portions": [
+      {
+        "label": "1张",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "jianbing",
+    "name": "煎饼果子",
+    "aliases": [
+      "煎饼"
+    ],
+    "kcalPer100g": 211,
+    "proteinPer100g": 7,
+    "portions": [
+      {
+        "label": "1套",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "rice-roll",
+    "name": "肠粉",
+    "aliases": [
+      "拉肠"
+    ],
+    "kcalPer100g": 121,
+    "proteinPer100g": 3.5,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "tangyuan",
+    "name": "汤圆",
+    "aliases": [
+      "元宵"
+    ],
+    "kcalPer100g": 220,
+    "proteinPer100g": 3.5,
+    "portions": [
+      {
+        "label": "5个",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "quinoa",
+    "name": "煮藜麦",
+    "aliases": [
+      "藜麦"
+    ],
+    "kcalPer100g": 120,
+    "proteinPer100g": 4.4,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "egg",
+    "name": "鸡蛋",
+    "aliases": [
+      "水煮蛋",
+      "鸡子"
+    ],
+    "kcalPer100g": 144,
+    "proteinPer100g": 13.3,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "egg-white",
+    "name": "鸡蛋白",
+    "aliases": [
+      "蛋白"
+    ],
+    "kcalPer100g": 52,
+    "proteinPer100g": 11,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 30
+      }
+    ]
+  },
+  {
+    "id": "egg-yolk",
+    "name": "鸡蛋黄",
+    "aliases": [
+      "蛋黄"
+    ],
+    "kcalPer100g": 328,
+    "proteinPer100g": 15.2,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "duck-egg",
+    "name": "鸭蛋",
+    "aliases": [],
+    "kcalPer100g": 180,
+    "proteinPer100g": 12.6,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 70
+      }
+    ]
+  },
+  {
+    "id": "quail-egg",
+    "name": "鹌鹑蛋",
+    "aliases": [],
+    "kcalPer100g": 160,
+    "proteinPer100g": 13,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 10
+      }
+    ]
+  },
+  {
+    "id": "milk",
+    "name": "牛奶",
+    "aliases": [
+      "全脂牛奶",
+      "鲜牛奶"
+    ],
+    "kcalPer100g": 54,
+    "proteinPer100g": 3,
+    "portions": [
+      {
+        "label": "1盒",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "skim-milk",
+    "name": "脱脂牛奶",
+    "aliases": [],
+    "kcalPer100g": 34,
+    "proteinPer100g": 3.4,
+    "portions": [
+      {
+        "label": "1盒",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "yogurt",
+    "name": "原味酸奶",
+    "aliases": [
+      "酸奶"
+    ],
+    "kcalPer100g": 72,
+    "proteinPer100g": 3,
+    "portions": [
+      {
+        "label": "1杯",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "plain-yogurt",
+    "name": "无糖酸奶",
+    "aliases": [
+      "无蔗糖酸奶"
+    ],
+    "kcalPer100g": 62,
+    "proteinPer100g": 3.5,
+    "portions": [
+      {
+        "label": "1杯",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "cheese",
+    "name": "奶酪",
+    "aliases": [
+      "芝士"
+    ],
+    "kcalPer100g": 328,
+    "proteinPer100g": 25,
+    "portions": [
+      {
+        "label": "1片",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "soy-milk",
+    "name": "豆浆",
+    "aliases": [
+      "无糖豆浆"
+    ],
+    "kcalPer100g": 31,
+    "proteinPer100g": 3,
+    "portions": [
+      {
+        "label": "1杯",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "soy-drink",
+    "name": "豆奶",
+    "aliases": [
+      "甜豆奶"
+    ],
+    "kcalPer100g": 42,
+    "proteinPer100g": 2.3,
+    "portions": [
+      {
+        "label": "1盒",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "condensed-milk",
+    "name": "炼乳",
+    "aliases": [],
+    "kcalPer100g": 321,
+    "proteinPer100g": 8,
+    "portions": [
+      {
+        "label": "1勺",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "cream",
+    "name": "淡奶油",
+    "aliases": [
+      "鲜奶油"
+    ],
+    "kcalPer100g": 349,
+    "proteinPer100g": 2,
+    "portions": [
+      {
+        "label": "1勺",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "chicken-breast",
+    "name": "鸡胸肉",
+    "aliases": [
+      "鸡胸"
+    ],
+    "kcalPer100g": 133,
+    "proteinPer100g": 19.4,
+    "portions": [
+      {
+        "label": "1块",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "chicken-thigh",
+    "name": "去皮鸡腿肉",
+    "aliases": [
+      "鸡腿肉"
+    ],
+    "kcalPer100g": 146,
+    "proteinPer100g": 20,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 120
+      }
+    ]
+  },
+  {
+    "id": "chicken-wing",
+    "name": "鸡翅",
+    "aliases": [
+      "鸡中翅"
+    ],
+    "kcalPer100g": 194,
+    "proteinPer100g": 17.4,
+    "portions": [
+      {
+        "label": "2个",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "chicken-drumstick",
+    "name": "鸡腿",
+    "aliases": [
+      "琵琶腿"
+    ],
+    "kcalPer100g": 181,
+    "proteinPer100g": 16,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "lean-beef",
+    "name": "瘦牛肉",
+    "aliases": [
+      "牛肉"
+    ],
+    "kcalPer100g": 106,
+    "proteinPer100g": 20.2,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "beef-tenderloin",
+    "name": "牛里脊",
+    "aliases": [
+      "牛柳"
+    ],
+    "kcalPer100g": 107,
+    "proteinPer100g": 22.2,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "fatty-beef",
+    "name": "肥牛",
+    "aliases": [
+      "肥牛卷"
+    ],
+    "kcalPer100g": 280,
+    "proteinPer100g": 15,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "pork-tenderloin",
+    "name": "猪里脊",
+    "aliases": [
+      "里脊肉"
+    ],
+    "kcalPer100g": 155,
+    "proteinPer100g": 20.2,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "lean-pork",
+    "name": "猪瘦肉",
+    "aliases": [
+      "瘦肉"
+    ],
+    "kcalPer100g": 143,
+    "proteinPer100g": 20.3,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "pork-belly",
+    "name": "五花肉",
+    "aliases": [
+      "猪五花"
+    ],
+    "kcalPer100g": 518,
+    "proteinPer100g": 9.3,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "pork-ribs",
+    "name": "猪排骨",
+    "aliases": [
+      "排骨"
+    ],
+    "kcalPer100g": 278,
+    "proteinPer100g": 17,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "lamb",
+    "name": "羊肉",
+    "aliases": [],
+    "kcalPer100g": 203,
+    "proteinPer100g": 17,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "lamb-leg",
+    "name": "羊腿肉",
+    "aliases": [],
+    "kcalPer100g": 118,
+    "proteinPer100g": 20.5,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "duck-meat",
+    "name": "鸭肉",
+    "aliases": [
+      "鸭子"
+    ],
+    "kcalPer100g": 240,
+    "proteinPer100g": 15.5,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "ham-sausage",
+    "name": "火腿肠",
+    "aliases": [
+      "香肠"
+    ],
+    "kcalPer100g": 212,
+    "proteinPer100g": 14,
+    "portions": [
+      {
+        "label": "1根",
+        "grams": 40
+      }
+    ]
+  },
+  {
+    "id": "beef-jerky",
+    "name": "牛肉干",
+    "aliases": [],
+    "kcalPer100g": 500,
+    "proteinPer100g": 40,
+    "portions": [
+      {
+        "label": "1小包",
+        "grams": 30
+      }
+    ]
+  },
+  {
+    "id": "luncheon-meat",
+    "name": "午餐肉",
+    "aliases": [],
+    "kcalPer100g": 229,
+    "proteinPer100g": 9,
+    "portions": [
+      {
+        "label": "1片",
+        "grams": 30
+      }
+    ]
+  },
+  {
+    "id": "salmon",
+    "name": "三文鱼",
+    "aliases": [
+      "鲑鱼"
+    ],
+    "kcalPer100g": 139,
+    "proteinPer100g": 17.2,
+    "portions": [
+      {
+        "label": "1块",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "steamed-fish",
+    "name": "清蒸鱼",
+    "aliases": [
+      "蒸鱼"
+    ],
+    "kcalPer100g": 105,
+    "proteinPer100g": 18,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "cod",
+    "name": "鳕鱼",
+    "aliases": [],
+    "kcalPer100g": 88,
+    "proteinPer100g": 20.4,
+    "portions": [
+      {
+        "label": "1块",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "grass-carp",
+    "name": "草鱼",
+    "aliases": [
+      "鲩鱼"
+    ],
+    "kcalPer100g": 113,
+    "proteinPer100g": 16.6,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "crucian-carp",
+    "name": "鲫鱼",
+    "aliases": [],
+    "kcalPer100g": 108,
+    "proteinPer100g": 17.1,
+    "portions": [
+      {
+        "label": "1条",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "hairtail",
+    "name": "带鱼",
+    "aliases": [],
+    "kcalPer100g": 127,
+    "proteinPer100g": 17.7,
+    "portions": [
+      {
+        "label": "1段",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "sea-bass",
+    "name": "鲈鱼",
+    "aliases": [],
+    "kcalPer100g": 105,
+    "proteinPer100g": 18.6,
+    "portions": [
+      {
+        "label": "1条",
+        "grams": 300
+      }
+    ]
+  },
+  {
+    "id": "shrimp",
+    "name": "虾",
+    "aliases": [
+      "鲜虾",
+      "大虾"
+    ],
+    "kcalPer100g": 93,
+    "proteinPer100g": 18.6,
+    "portions": [
+      {
+        "label": "5只",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "shrimp-meat",
+    "name": "虾仁",
+    "aliases": [],
+    "kcalPer100g": 87,
+    "proteinPer100g": 18,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "crab-meat",
+    "name": "蟹肉",
+    "aliases": [
+      "螃蟹肉"
+    ],
+    "kcalPer100g": 95,
+    "proteinPer100g": 17.5,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "squid",
+    "name": "鱿鱼",
+    "aliases": [],
+    "kcalPer100g": 92,
+    "proteinPer100g": 17,
+    "portions": [
+      {
+        "label": "1条",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "clam",
+    "name": "蛤蜊",
+    "aliases": [
+      "花甲"
+    ],
+    "kcalPer100g": 62,
+    "proteinPer100g": 10.1,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "fish-ball",
+    "name": "鱼丸",
+    "aliases": [],
+    "kcalPer100g": 107,
+    "proteinPer100g": 10,
+    "portions": [
+      {
+        "label": "5个",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "canned-tuna",
+    "name": "金枪鱼罐头",
+    "aliases": [
+      "吞拿鱼罐头"
+    ],
+    "kcalPer100g": 116,
+    "proteinPer100g": 25,
+    "portions": [
+      {
+        "label": "1罐",
+        "grams": 120
+      }
+    ]
+  },
+  {
+    "id": "tofu",
+    "name": "豆腐",
+    "aliases": [
+      "嫩豆腐"
+    ],
+    "kcalPer100g": 76,
+    "proteinPer100g": 8.1,
+    "portions": [
+      {
+        "label": "1块",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "firm-tofu",
+    "name": "北豆腐",
+    "aliases": [
+      "老豆腐"
+    ],
+    "kcalPer100g": 98,
+    "proteinPer100g": 12.2,
+    "portions": [
+      {
+        "label": "1块",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "silken-tofu",
+    "name": "内酯豆腐",
+    "aliases": [],
+    "kcalPer100g": 49,
+    "proteinPer100g": 5,
+    "portions": [
+      {
+        "label": "1盒",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "dried-tofu",
+    "name": "豆腐干",
+    "aliases": [
+      "香干"
+    ],
+    "kcalPer100g": 140,
+    "proteinPer100g": 16.2,
+    "portions": [
+      {
+        "label": "1块",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "tofu-sheet",
+    "name": "千张",
+    "aliases": [
+      "豆腐皮",
+      "百叶"
+    ],
+    "kcalPer100g": 262,
+    "proteinPer100g": 24.5,
+    "portions": [
+      {
+        "label": "1张",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "dried-tofu-stick",
+    "name": "腐竹",
+    "aliases": [],
+    "kcalPer100g": 461,
+    "proteinPer100g": 44.6,
+    "portions": [
+      {
+        "label": "1把",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "bean-sprout",
+    "name": "绿豆芽",
+    "aliases": [
+      "豆芽"
+    ],
+    "kcalPer100g": 18,
+    "proteinPer100g": 2.1,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "soybean-sprout",
+    "name": "黄豆芽",
+    "aliases": [],
+    "kcalPer100g": 44,
+    "proteinPer100g": 4.5,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "edamame",
+    "name": "毛豆",
+    "aliases": [],
+    "kcalPer100g": 131,
+    "proteinPer100g": 13.1,
+    "portions": [
+      {
+        "label": "1把",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "soybean",
+    "name": "黄豆",
+    "aliases": [
+      "大豆"
+    ],
+    "kcalPer100g": 390,
+    "proteinPer100g": 35,
+    "portions": [
+      {
+        "label": "1把",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "black-bean",
+    "name": "黑豆",
+    "aliases": [],
+    "kcalPer100g": 401,
+    "proteinPer100g": 36,
+    "portions": [
+      {
+        "label": "1把",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "red-bean",
+    "name": "红豆",
+    "aliases": [
+      "赤小豆"
+    ],
+    "kcalPer100g": 324,
+    "proteinPer100g": 20.2,
+    "portions": [
+      {
+        "label": "1把",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "chickpea",
+    "name": "鹰嘴豆",
+    "aliases": [],
+    "kcalPer100g": 364,
+    "proteinPer100g": 19.3,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "tofu-pudding",
+    "name": "豆腐脑",
+    "aliases": [
+      "豆花"
+    ],
+    "kcalPer100g": 15,
+    "proteinPer100g": 1.9,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "fried-tofu",
+    "name": "油豆腐",
+    "aliases": [
+      "豆泡"
+    ],
+    "kcalPer100g": 245,
+    "proteinPer100g": 17,
+    "portions": [
+      {
+        "label": "5个",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "broccoli",
+    "name": "西兰花",
+    "aliases": [
+      "绿花菜"
+    ],
+    "kcalPer100g": 34,
+    "proteinPer100g": 2.8,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "chinese-cabbage",
+    "name": "大白菜",
+    "aliases": [
+      "白菜"
+    ],
+    "kcalPer100g": 17,
+    "proteinPer100g": 1.5,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "spinach",
+    "name": "菠菜",
+    "aliases": [],
+    "kcalPer100g": 23,
+    "proteinPer100g": 2.9,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "lettuce",
+    "name": "生菜",
+    "aliases": [],
+    "kcalPer100g": 15,
+    "proteinPer100g": 1.4,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "a-choy",
+    "name": "油麦菜",
+    "aliases": [],
+    "kcalPer100g": 20,
+    "proteinPer100g": 1.9,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "celery",
+    "name": "芹菜",
+    "aliases": [],
+    "kcalPer100g": 16,
+    "proteinPer100g": 0.7,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "cucumber",
+    "name": "黄瓜",
+    "aliases": [
+      "青瓜"
+    ],
+    "kcalPer100g": 16,
+    "proteinPer100g": 0.7,
+    "portions": [
+      {
+        "label": "1根",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "tomato",
+    "name": "番茄",
+    "aliases": [
+      "西红柿"
+    ],
+    "kcalPer100g": 20,
+    "proteinPer100g": 0.9,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "carrot",
+    "name": "胡萝卜",
+    "aliases": [
+      "红萝卜"
+    ],
+    "kcalPer100g": 41,
+    "proteinPer100g": 0.9,
+    "portions": [
+      {
+        "label": "1根",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "daikon",
+    "name": "白萝卜",
+    "aliases": [
+      "萝卜"
+    ],
+    "kcalPer100g": 21,
+    "proteinPer100g": 0.9,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "eggplant",
+    "name": "茄子",
+    "aliases": [],
+    "kcalPer100g": 25,
+    "proteinPer100g": 1,
+    "portions": [
+      {
+        "label": "1根",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "green-pepper",
+    "name": "青椒",
+    "aliases": [
+      "青柿子椒"
+    ],
+    "kcalPer100g": 22,
+    "proteinPer100g": 1,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "bell-pepper",
+    "name": "彩椒",
+    "aliases": [
+      "甜椒"
+    ],
+    "kcalPer100g": 26,
+    "proteinPer100g": 1,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 120
+      }
+    ]
+  },
+  {
+    "id": "onion",
+    "name": "洋葱",
+    "aliases": [],
+    "kcalPer100g": 40,
+    "proteinPer100g": 1.1,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "cauliflower",
+    "name": "菜花",
+    "aliases": [
+      "花椰菜"
+    ],
+    "kcalPer100g": 26,
+    "proteinPer100g": 2.1,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "snow-pea",
+    "name": "荷兰豆",
+    "aliases": [],
+    "kcalPer100g": 30,
+    "proteinPer100g": 2.8,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "green-bean",
+    "name": "四季豆",
+    "aliases": [
+      "豆角"
+    ],
+    "kcalPer100g": 31,
+    "proteinPer100g": 1.9,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "zucchini",
+    "name": "西葫芦",
+    "aliases": [
+      "角瓜"
+    ],
+    "kcalPer100g": 19,
+    "proteinPer100g": 0.8,
+    "portions": [
+      {
+        "label": "1根",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "winter-melon",
+    "name": "冬瓜",
+    "aliases": [],
+    "kcalPer100g": 13,
+    "proteinPer100g": 0.4,
+    "portions": [
+      {
+        "label": "1块",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "bitter-melon",
+    "name": "苦瓜",
+    "aliases": [],
+    "kcalPer100g": 19,
+    "proteinPer100g": 1,
+    "portions": [
+      {
+        "label": "1根",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "chives",
+    "name": "韭菜",
+    "aliases": [],
+    "kcalPer100g": 26,
+    "proteinPer100g": 2.4,
+    "portions": [
+      {
+        "label": "1把",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "shiitake",
+    "name": "香菇",
+    "aliases": [
+      "冬菇"
+    ],
+    "kcalPer100g": 26,
+    "proteinPer100g": 2.2,
+    "portions": [
+      {
+        "label": "3朵",
+        "grams": 60
+      }
+    ]
+  },
+  {
+    "id": "oyster-mushroom",
+    "name": "平菇",
+    "aliases": [],
+    "kcalPer100g": 33,
+    "proteinPer100g": 1.9,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "enoki",
+    "name": "金针菇",
+    "aliases": [],
+    "kcalPer100g": 32,
+    "proteinPer100g": 2.4,
+    "portions": [
+      {
+        "label": "1把",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "wood-ear",
+    "name": "木耳",
+    "aliases": [
+      "黑木耳",
+      "泡发木耳"
+    ],
+    "kcalPer100g": 21,
+    "proteinPer100g": 1.5,
+    "portions": [
+      {
+        "label": "1小把",
+        "grams": 50
+      }
+    ]
+  },
+  {
+    "id": "kelp",
+    "name": "海带",
+    "aliases": [
+      "海带丝"
+    ],
+    "kcalPer100g": 13,
+    "proteinPer100g": 1.2,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "nori",
+    "name": "紫菜",
+    "aliases": [
+      "干紫菜"
+    ],
+    "kcalPer100g": 250,
+    "proteinPer100g": 26.7,
+    "portions": [
+      {
+        "label": "1小片",
+        "grams": 5
+      }
+    ]
+  },
+  {
+    "id": "bamboo-shoot",
+    "name": "竹笋",
+    "aliases": [
+      "笋"
+    ],
+    "kcalPer100g": 23,
+    "proteinPer100g": 2.6,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "lotus-root",
+    "name": "莲藕",
+    "aliases": [
+      "藕"
+    ],
+    "kcalPer100g": 73,
+    "proteinPer100g": 1.9,
+    "portions": [
+      {
+        "label": "1节",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "okra",
+    "name": "秋葵",
+    "aliases": [],
+    "kcalPer100g": 37,
+    "proteinPer100g": 2,
+    "portions": [
+      {
+        "label": "5根",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "apple",
+    "name": "苹果",
+    "aliases": [],
+    "kcalPer100g": 53,
+    "proteinPer100g": 0.4,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "banana",
+    "name": "香蕉",
+    "aliases": [],
+    "kcalPer100g": 93,
+    "proteinPer100g": 1.4,
+    "portions": [
+      {
+        "label": "1根",
+        "grams": 120
+      }
+    ]
+  },
+  {
+    "id": "orange",
+    "name": "橙子",
+    "aliases": [
+      "甜橙"
+    ],
+    "kcalPer100g": 48,
+    "proteinPer100g": 0.8,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "mandarin",
+    "name": "橘子",
+    "aliases": [
+      "桔子"
+    ],
+    "kcalPer100g": 44,
+    "proteinPer100g": 0.8,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "pear",
+    "name": "梨",
+    "aliases": [
+      "雪梨"
+    ],
+    "kcalPer100g": 51,
+    "proteinPer100g": 0.4,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "grape",
+    "name": "葡萄",
+    "aliases": [
+      "提子"
+    ],
+    "kcalPer100g": 45,
+    "proteinPer100g": 0.5,
+    "portions": [
+      {
+        "label": "1小串",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "watermelon",
+    "name": "西瓜",
+    "aliases": [],
+    "kcalPer100g": 31,
+    "proteinPer100g": 0.6,
+    "portions": [
+      {
+        "label": "1块",
+        "grams": 300
+      }
+    ]
+  },
+  {
+    "id": "strawberry",
+    "name": "草莓",
+    "aliases": [],
+    "kcalPer100g": 32,
+    "proteinPer100g": 0.7,
+    "portions": [
+      {
+        "label": "8个",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "blueberry",
+    "name": "蓝莓",
+    "aliases": [],
+    "kcalPer100g": 57,
+    "proteinPer100g": 0.7,
+    "portions": [
+      {
+        "label": "1盒",
+        "grams": 125
+      }
+    ]
+  },
+  {
+    "id": "peach",
+    "name": "桃子",
+    "aliases": [
+      "水蜜桃"
+    ],
+    "kcalPer100g": 42,
+    "proteinPer100g": 0.9,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "kiwi",
+    "name": "猕猴桃",
+    "aliases": [
+      "奇异果"
+    ],
+    "kcalPer100g": 61,
+    "proteinPer100g": 1,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "mango",
+    "name": "芒果",
+    "aliases": [],
+    "kcalPer100g": 35,
+    "proteinPer100g": 0.6,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "pineapple",
+    "name": "菠萝",
+    "aliases": [
+      "凤梨"
+    ],
+    "kcalPer100g": 44,
+    "proteinPer100g": 0.5,
+    "portions": [
+      {
+        "label": "1片",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "pomelo",
+    "name": "柚子",
+    "aliases": [],
+    "kcalPer100g": 42,
+    "proteinPer100g": 0.8,
+    "portions": [
+      {
+        "label": "2瓣",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "dragon-fruit",
+    "name": "火龙果",
+    "aliases": [],
+    "kcalPer100g": 55,
+    "proteinPer100g": 1.1,
+    "portions": [
+      {
+        "label": "半个",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "cherry",
+    "name": "樱桃",
+    "aliases": [
+      "车厘子"
+    ],
+    "kcalPer100g": 46,
+    "proteinPer100g": 1.1,
+    "portions": [
+      {
+        "label": "1把",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "hami-melon",
+    "name": "哈密瓜",
+    "aliases": [
+      "甜瓜"
+    ],
+    "kcalPer100g": 34,
+    "proteinPer100g": 0.5,
+    "portions": [
+      {
+        "label": "1块",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "lemon",
+    "name": "柠檬",
+    "aliases": [],
+    "kcalPer100g": 37,
+    "proteinPer100g": 1.1,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "avocado",
+    "name": "牛油果",
+    "aliases": [
+      "鳄梨"
+    ],
+    "kcalPer100g": 160,
+    "proteinPer100g": 2,
+    "portions": [
+      {
+        "label": "半个",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "cherry-tomato",
+    "name": "圣女果",
+    "aliases": [
+      "小番茄"
+    ],
+    "kcalPer100g": 25,
+    "proteinPer100g": 0.9,
+    "portions": [
+      {
+        "label": "10颗",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "pomegranate",
+    "name": "石榴",
+    "aliases": [],
+    "kcalPer100g": 72,
+    "proteinPer100g": 1.3,
+    "portions": [
+      {
+        "label": "半个",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "fresh-jujube",
+    "name": "鲜枣",
+    "aliases": [
+      "冬枣"
+    ],
+    "kcalPer100g": 122,
+    "proteinPer100g": 1.1,
+    "portions": [
+      {
+        "label": "5颗",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "almond",
+    "name": "杏仁",
+    "aliases": [
+      "巴旦木"
+    ],
+    "kcalPer100g": 578,
+    "proteinPer100g": 21,
+    "portions": [
+      {
+        "label": "1小把",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "walnut",
+    "name": "核桃",
+    "aliases": [
+      "核桃仁"
+    ],
+    "kcalPer100g": 646,
+    "proteinPer100g": 14.9,
+    "portions": [
+      {
+        "label": "3个",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "cashew",
+    "name": "腰果",
+    "aliases": [],
+    "kcalPer100g": 559,
+    "proteinPer100g": 17,
+    "portions": [
+      {
+        "label": "1小把",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "peanut",
+    "name": "花生",
+    "aliases": [
+      "花生仁",
+      "花生米"
+    ],
+    "kcalPer100g": 567,
+    "proteinPer100g": 25.8,
+    "portions": [
+      {
+        "label": "1小把",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "pistachio",
+    "name": "开心果",
+    "aliases": [],
+    "kcalPer100g": 562,
+    "proteinPer100g": 20,
+    "portions": [
+      {
+        "label": "1小把",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "macadamia",
+    "name": "夏威夷果",
+    "aliases": [],
+    "kcalPer100g": 718,
+    "proteinPer100g": 8,
+    "portions": [
+      {
+        "label": "5颗",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "sunflower-seed",
+    "name": "葵花籽",
+    "aliases": [
+      "瓜子"
+    ],
+    "kcalPer100g": 606,
+    "proteinPer100g": 20.8,
+    "portions": [
+      {
+        "label": "1小把",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "pumpkin-seed",
+    "name": "南瓜子",
+    "aliases": [],
+    "kcalPer100g": 559,
+    "proteinPer100g": 30,
+    "portions": [
+      {
+        "label": "1小把",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "sesame",
+    "name": "芝麻",
+    "aliases": [
+      "芝麻仁"
+    ],
+    "kcalPer100g": 559,
+    "proteinPer100g": 19.2,
+    "portions": [
+      {
+        "label": "1勺",
+        "grams": 10
+      }
+    ]
+  },
+  {
+    "id": "pine-nut",
+    "name": "松子",
+    "aliases": [
+      "松子仁"
+    ],
+    "kcalPer100g": 673,
+    "proteinPer100g": 13.7,
+    "portions": [
+      {
+        "label": "1小把",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "hazelnut",
+    "name": "榛子",
+    "aliases": [],
+    "kcalPer100g": 628,
+    "proteinPer100g": 15,
+    "portions": [
+      {
+        "label": "1小把",
+        "grams": 20
+      }
+    ]
+  },
+  {
+    "id": "tomato-scrambled-egg",
+    "name": "番茄炒蛋",
+    "aliases": [
+      "西红柿炒鸡蛋",
+      "西红柿炒蛋"
+    ],
+    "kcalPer100g": 110,
+    "proteinPer100g": 6,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "kung-pao-chicken",
+    "name": "宫保鸡丁",
+    "aliases": [
+      "宫爆鸡丁"
+    ],
+    "kcalPer100g": 160,
+    "proteinPer100g": 12,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "yu-xiang-rou-si",
+    "name": "鱼香肉丝",
+    "aliases": [],
+    "kcalPer100g": 170,
+    "proteinPer100g": 10,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "braised-pork",
+    "name": "红烧肉",
+    "aliases": [],
+    "kcalPer100g": 350,
+    "proteinPer100g": 9,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "twice-cooked-pork",
+    "name": "回锅肉",
+    "aliases": [],
+    "kcalPer100g": 290,
+    "proteinPer100g": 11,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "mapo-tofu",
+    "name": "麻婆豆腐",
+    "aliases": [],
+    "kcalPer100g": 130,
+    "proteinPer100g": 7,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "pepper-pork-shreds",
+    "name": "青椒肉丝",
+    "aliases": [],
+    "kcalPer100g": 140,
+    "proteinPer100g": 11,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "tomato-egg-soup",
+    "name": "西红柿鸡蛋汤",
+    "aliases": [
+      "番茄蛋汤"
+    ],
+    "kcalPer100g": 35,
+    "proteinPer100g": 2,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "seaweed-egg-soup",
+    "name": "紫菜蛋花汤",
+    "aliases": [],
+    "kcalPer100g": 30,
+    "proteinPer100g": 2.5,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "stir-fried-broccoli",
+    "name": "炒西兰花",
+    "aliases": [],
+    "kcalPer100g": 70,
+    "proteinPer100g": 3,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "stir-fried-vegetables",
+    "name": "清炒时蔬",
+    "aliases": [
+      "炒青菜"
+    ],
+    "kcalPer100g": 55,
+    "proteinPer100g": 2,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "braised-fish",
+    "name": "红烧鱼",
+    "aliases": [],
+    "kcalPer100g": 140,
+    "proteinPer100g": 16,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "boiled-fish",
+    "name": "水煮鱼",
+    "aliases": [],
+    "kcalPer100g": 150,
+    "proteinPer100g": 13,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "pickled-cabbage-fish",
+    "name": "酸菜鱼",
+    "aliases": [],
+    "kcalPer100g": 130,
+    "proteinPer100g": 12,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "white-cut-chicken",
+    "name": "白切鸡",
+    "aliases": [
+      "白斩鸡"
+    ],
+    "kcalPer100g": 170,
+    "proteinPer100g": 20,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "cola-chicken-wings",
+    "name": "可乐鸡翅",
+    "aliases": [],
+    "kcalPer100g": 220,
+    "proteinPer100g": 15,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "potato-beef-stew",
+    "name": "土豆烧牛肉",
+    "aliases": [],
+    "kcalPer100g": 140,
+    "proteinPer100g": 10,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "egg-fried-rice",
+    "name": "蛋炒饭",
+    "aliases": [],
+    "kcalPer100g": 165,
+    "proteinPer100g": 5,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "yangzhou-fried-rice",
+    "name": "扬州炒饭",
+    "aliases": [],
+    "kcalPer100g": 170,
+    "proteinPer100g": 6,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "cucumber-salad",
+    "name": "凉拌黄瓜",
+    "aliases": [
+      "拍黄瓜"
+    ],
+    "kcalPer100g": 45,
+    "proteinPer100g": 1,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "di-san-xian",
+    "name": "地三鲜",
+    "aliases": [],
+    "kcalPer100g": 180,
+    "proteinPer100g": 3,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "dry-fried-green-beans",
+    "name": "干煸四季豆",
+    "aliases": [],
+    "kcalPer100g": 190,
+    "proteinPer100g": 4,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "sweet-sour-pork",
+    "name": "糖醋里脊",
+    "aliases": [],
+    "kcalPer100g": 230,
+    "proteinPer100g": 11,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "garlic-lettuce",
+    "name": "蒜蓉生菜",
+    "aliases": [],
+    "kcalPer100g": 55,
+    "proteinPer100g": 1.5,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "oyster-sauce-lettuce",
+    "name": "蚝油生菜",
+    "aliases": [],
+    "kcalPer100g": 50,
+    "proteinPer100g": 1.4,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "tomato-beef-brisket",
+    "name": "番茄牛腩",
+    "aliases": [
+      "西红柿牛腩"
+    ],
+    "kcalPer100g": 120,
+    "proteinPer100g": 11,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "stir-fried-pork",
+    "name": "小炒肉",
+    "aliases": [],
+    "kcalPer100g": 210,
+    "proteinPer100g": 12,
+    "portions": [
+      {
+        "label": "1份",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "steamed-egg",
+    "name": "蒸蛋",
+    "aliases": [
+      "鸡蛋羹",
+      "蒸水蛋"
+    ],
+    "kcalPer100g": 65,
+    "proteinPer100g": 6,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "fried-egg",
+    "name": "煎蛋",
+    "aliases": [
+      "荷包蛋"
+    ],
+    "kcalPer100g": 196,
+    "proteinPer100g": 13.6,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 55
+      }
+    ]
+  },
+  {
+    "id": "braised-egg",
+    "name": "卤蛋",
+    "aliases": [],
+    "kcalPer100g": 155,
+    "proteinPer100g": 12.5,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 55
+      }
+    ]
+  },
+  {
+    "id": "tea-egg",
+    "name": "茶叶蛋",
+    "aliases": [],
+    "kcalPer100g": 150,
+    "proteinPer100g": 12,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 55
+      }
+    ]
+  },
+  {
+    "id": "century-egg-pork-congee",
+    "name": "皮蛋瘦肉粥",
+    "aliases": [],
+    "kcalPer100g": 65,
+    "proteinPer100g": 4,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 300
+      }
+    ]
+  },
+  {
+    "id": "eight-treasure-congee",
+    "name": "八宝粥",
+    "aliases": [],
+    "kcalPer100g": 70,
+    "proteinPer100g": 2.5,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "oatmeal-congee",
+    "name": "燕麦粥",
+    "aliases": [],
+    "kcalPer100g": 60,
+    "proteinPer100g": 2.5,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "rou-jia-mo",
+    "name": "肉夹馍",
+    "aliases": [],
+    "kcalPer100g": 250,
+    "proteinPer100g": 10,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "egg-pancake",
+    "name": "鸡蛋灌饼",
+    "aliases": [],
+    "kcalPer100g": 220,
+    "proteinPer100g": 7,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "xiaolongbao",
+    "name": "小笼包",
+    "aliases": [
+      "小笼汤包"
+    ],
+    "kcalPer100g": 210,
+    "proteinPer100g": 8,
+    "portions": [
+      {
+        "label": "1笼",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "pan-fried-bun",
+    "name": "生煎包",
+    "aliases": [
+      "生煎"
+    ],
+    "kcalPer100g": 250,
+    "proteinPer100g": 8.5,
+    "portions": [
+      {
+        "label": "4个",
+        "grams": 120
+      }
+    ]
+  },
+  {
+    "id": "wonton",
+    "name": "馄饨",
+    "aliases": [
+      "云吞",
+      "抄手"
+    ],
+    "kcalPer100g": 150,
+    "proteinPer100g": 8,
+    "portions": [
+      {
+        "label": "1碗",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "shumai",
+    "name": "烧麦",
+    "aliases": [
+      "烧卖"
+    ],
+    "kcalPer100g": 230,
+    "proteinPer100g": 8,
+    "portions": [
+      {
+        "label": "3个",
+        "grams": 90
+      }
+    ]
+  },
+  {
+    "id": "zongzi",
+    "name": "粽子",
+    "aliases": [],
+    "kcalPer100g": 195,
+    "proteinPer100g": 5,
+    "portions": [
+      {
+        "label": "1个",
+        "grams": 100
+      }
+    ]
+  }
+]
