@@ -1,10 +1,13 @@
-import { formatChineseDate, toDateString } from '../dates.js';
+import { addDays, formatChineseDate, toDateString } from '../dates.js';
 import { dayTotals } from '../diet.js';
 import { getCheckinForDisplay, saveCheckin } from '../checkins.js';
 import {
   getDayPlan, getExercise, getProgramInfo, getWorkout, targetSets,
 } from '../schedule.js';
 import { escapeHtml } from '../ui.js';
+import { hasStrengthWorkOn } from '../workout.js';
+import { beginCoreWorkout, beginStrengthWorkout } from './start-flow.js';
+import { openStretchSheet, openWalkSheet, saveRestCheckin } from './quick-actions.js';
 
 const WEEKDAY_LABELS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 const CHECKIN_FIELDS = [
@@ -142,6 +145,65 @@ function renderCheckinCard(state, plan, today) {
     </section>`;
 }
 
+function renderDraftCard() {
+  return `
+    <section class="card today-actions">
+      <p><strong>有未完成草稿</strong></p>
+      <button type="button" class="btn btn-block" data-today-action="continue-session">继续训练</button>
+    </section>`;
+}
+
+function renderActionCard(state, day, today) {
+  if (!day) return '';
+  const hasDraft = Boolean(state.activeSession);
+  const parts = [];
+  if (day.kind === 'strength') {
+    if (!hasDraft) {
+      parts.push(`<button type="button" class="btn btn-block" data-today-action="start-strength" data-workout-id="${escapeHtml(day.workoutId)}">开始训练</button>`);
+    }
+    if (hasStrengthWorkOn(state, addDays(today, -1))) {
+      parts.push('<p class="muted">昨天已练力量，今天连续两天会有点累；以身体状态为准。</p>');
+    }
+    parts.push('<p class="muted">开始前会先确认血压和身体状态。</p>');
+  } else if (day.kind === 'walk') {
+    parts.push('<button type="button" class="btn btn-block" data-today-action="walk">记录快走</button>');
+    parts.push('<p class="muted">快走以能说话的强度为准。</p>');
+  } else if (day.kind === 'rest') {
+    parts.push(`<div class="btn-row">
+      <button type="button" class="btn" data-today-action="rest-checkin">休息打卡</button>
+      <button type="button" class="btn" data-today-action="core">居家核心</button>
+      <button type="button" class="btn secondary" data-today-action="stretch">拉伸</button>
+    </div>`);
+  }
+  if (parts.length === 0) return '';
+  return `
+    <section class="card today-actions">
+      <h2>今日训练</h2>
+      ${parts.join('')}
+    </section>`;
+}
+
+function bindTodayActions(container, app, today) {
+  container.addEventListener('click', (event) => {
+    const button = event.target?.closest?.('[data-today-action]');
+    if (!button) return;
+    const action = button.dataset.todayAction;
+    if (action === 'continue-session') {
+      app.navigate('session');
+    } else if (action === 'start-strength') {
+      beginStrengthWorkout(app, { workoutId: button.dataset.workoutId });
+    } else if (action === 'walk') {
+      openWalkSheet(app, { date: today });
+    } else if (action === 'rest-checkin') {
+      saveRestCheckin(app, today);
+    } else if (action === 'core') {
+      beginCoreWorkout(app, { date: today });
+    } else if (action === 'stretch') {
+      openStretchSheet(app);
+    }
+  });
+}
+
 function bindCheckin(container, app, today) {
   const form = container.querySelector('#checkin-form');
   if (!form) return;
@@ -191,6 +253,8 @@ export function render(container, app) {
     </header>`,
   ];
 
+  if (state.activeSession) parts.push(renderDraftCard());
+
   if (info.phase === 'before' || info.phase === 'unset') {
     parts.push(renderBefore(plan, startDate, info));
   } else if (info.phase === 'complete') {
@@ -198,6 +262,7 @@ export function render(container, app) {
   } else {
     const day = getDayPlan(plan, startDate, today).day;
     parts.push(renderPlanCard(plan, day, info.week));
+    parts.push(renderActionCard(state, day, today));
     parts.push(renderSafetyCard(plan, day));
     parts.push(renderNutritionCard(state, today));
     parts.push(renderCheckinCard(state, plan, today));
@@ -205,6 +270,9 @@ export function render(container, app) {
 
   container.innerHTML = parts.join('');
 
+  if (state.activeSession || info.phase === 'active') {
+    bindTodayActions(container, app, today);
+  }
   if (info.phase === 'active') {
     bindCheckin(container, app, today);
   }

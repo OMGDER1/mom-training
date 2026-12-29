@@ -92,3 +92,72 @@ button { cursor: pointer; }
 .day-preview .day-name { flex: 0 0 44px; color: var(--muted); font-weight: 600; }
 .day-preview p { margin: 2px 0 0; }
 .safety-card { border-left: 4px solid var(--success); }
+
+/* 训练页 */
+.badge { display: inline-block; flex-shrink: 0; padding: 2px 9px; border-radius: 999px; background: #efe6db; color: var(--muted); font-size: 13px; line-height: 1.7; white-space: nowrap; }
+.workout-card h2 { margin-bottom: 2px; }
+.workout-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.workout-list { margin: 0; }
+.library-group { margin-top: 14px; }
+.library-group h3 { margin-bottom: 0; }
+.library-list { list-style: none; margin: 0; padding: 0; }
+.library-list li + li { margin-top: 8px; }
+.library-row { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 0; border-radius: 12px; background: #f7f3ed; color: var(--ink); font-size: 17px; text-align: left; }
+.library-row .muted { flex-shrink: 0; font-size: 14px; }
+.btn-small { min-height: 44px; padding: 6px 12px; border-radius: 12px; font-size: 16px; }
+
+/* 训练进行页 */
+.session-top { position: sticky; top: 0; z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0 8px; background: var(--bg); }
+.session-top-text { min-width: 0; }
+.session-top h1 { margin: 0; font-size: 20px; line-height: 1.3; word-break: break-word; }
+.session-top .muted { margin: 2px 0 0; font-size: 14px; }
+.stop-btn { flex-shrink: 0; min-height: 48px; padding: 8px 14px; font-size: 16px; }
+.step-bar { display: flex; gap: 6px; overflow-x: auto; list-style: none; margin: 8px 0; padding: 0 0 4px; -webkit-overflow-scrolling: touch; }
+.step-chip { flex: 0 0 auto; padding: 6px 11px; border-radius: 999px; background: #efe6db; color: var(--muted); font-size: 14px; }
+.step-chip.current { background: var(--accent); color: #fff; font-weight: 700; }
+.rest-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 4px 0 8px; padding: 10px 14px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
+.rest-text { font-variant-numeric: tabular-nums; }
+.rest-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.session-step { padding-bottom: 8px; }
+.check-list { margin-top: 8px; }
+.check-row { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: #f7f3ed; }
+.check-row input[type="checkbox"] { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--accent); }
+.exercise-card { padding-bottom: 14px; }
+.exercise-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.exercise-head h3 { margin-bottom: 2px; }
+.exercise-head .muted { margin: 0; }
+.exercise-card details.cues summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; }
+.exercise-card details.cues p { margin: 0 0 8px; }
+.core-select { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; }
+.core-select input[type="checkbox"] { width: 24px; height: 24px; flex-shrink: 0; accent-color: var(--accent); }
+.core-card > .muted { margin: 0 0 4px; }
+.core-card.unselected { opacity: .65; }
+.set-list { margin: 8px 0 10px; }
+.set-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+.set-row.done { opacity: .8; }
+.set-index { flex: 0 0 auto; min-width: 4em; color: var(--muted); font-size: 14px; }
+.set-fields { display: flex; flex-wrap: wrap; flex: 1 1 170px; gap: 8px; min-width: 0; }
+.num-input { flex: 1 1 84px; width: 100%; min-width: 76px; min-height: 48px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-size: 18px; }
+.num-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.set-done { flex: 0 0 auto; min-width: 68px; min-height: 44px; padding: 6px 12px; font-size: 16px; }
+.summary-list { margin: 8px 0; padding-left: 20px; }
+.summary-list li { margin-bottom: 6px; }
+.feeling-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.choice { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; border-radius: 12px; background: #f7f3ed; }
+.choice input[type="radio"] { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--accent); }
+.session-notes { min-height: 120px; }
+
+/* 表单弹层 */
+.sheet-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.safety-question { min-width: 0; margin: 0 0 14px; padding: 0; border: 0; }
+.safety-question legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
+.safety-question label { display: flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: #f7f3ed; }
+.safety-question input[type="radio"] { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--accent); }
+
+/* 动作详情 */
+.exercise-detail h3 { margin-top: 12px; }
+.exercise-detail .steps { margin-top: 0; }
+.exercise-media { margin-top: 8px; }
+.video-frame { width: 100%; aspect-ratio: 16 / 9; margin: 10px 0; border-radius: 12px; overflow: hidden; background: #000; }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-dark); word-break: break-all; }

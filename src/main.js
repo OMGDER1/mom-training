@@ -4,16 +4,21 @@ import * as ui from './ui.js';
 import * as installView from './views/install.js';
 import * as welcomeView from './views/welcome.js';
 import * as todayView from './views/today.js';
+import * as trainingView from './views/training.js';
+import * as sessionView from './views/session.js';
 
 const SAVE_ERROR = '保存失败，请检查手机存储空间后重试。';
 
 // 最终顺序：今日、训练、饮食、记录。后续任务按顺序把视图注册进来。
 const TABS = [
   { route: 'today', label: '今日', icon: 'today' },
+  { route: 'training', label: '训练', icon: 'training' },
 ];
 
 const VIEWS = {
   today: todayView.render,
+  training: trainingView.render,
+  session: sessionView.render,
 };
 
 async function loadData() {
